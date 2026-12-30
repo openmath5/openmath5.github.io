@@ -293,44 +293,42 @@ let user=null,progress=null,id='',saved=true;
 function read(store,k){try{return JSON.parse(window[store].getItem(k))}catch{return null}}
 function write(store,k,v){try{window[store].setItem(k,JSON.stringify(v))}catch{saved=false}}
 function save(){write('localStorage',id,progress);if(!saved&&$('.warn'))$('.warn').textContent='Браузер не сохраняет прогресс. Не закрывай эту страницу.'}
-let classCode='';
 function delivery(p){
- const box=$('#delivery'),msg=$('#deliveryStatus'),form=$('#retryReport');
+ const msg=$('#deliveryStatus'),form=$('#retryReport');
  const student={...user}, storageKey=id;
  if(p.delivered){msg.textContent='Результат отправлен учителю.';return}
  if(!p.attempt){p.attempt=crypto.randomUUID().replaceAll('-','');save()}
- function retry(text){msg.textContent=text;form.hidden=false;form.style.display='block';form.elements.pass.value=''}
- async function send(code){
+ function retry(text){msg.textContent=text;form.hidden=false;form.style.display='block';}
+ async function send(){
  form.hidden=true;form.style.display='none';msg.textContent='Отправляем результат учителю…';
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
  try{
  const response=await fetch('https://functions.yandexcloud.net/d4ent31mt26o1sm06k1t',{
  method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,
  headers:{'Content-Type':'text/plain;charset=UTF-8'},
- body:JSON.stringify({first:student.first,last:student.last,cls:student.cls,code,attempt:p.attempt,n:50,firstTry:50-p.wrong.filter(Boolean).length,help:p.help.filter(Boolean).length})});
+ body:JSON.stringify({first:student.first,last:student.last,cls:student.cls,attempt:p.attempt,n:50,firstTry:50-p.wrong.filter(Boolean).length,help:p.help.filter(Boolean).length})});
  const result=await response.json();
  if(response.ok&&result.ok===true){
  p.delivered=true;
- if(progress===p){classCode='';save()}
+ if(progress===p){save()}
  else {const old=read('localStorage',storageKey);if(old?.attempt===p.attempt)write('localStorage',storageKey,{...old,delivered:true})}
  msg.textContent='Результат отправлен учителю.';msg.className='success';return
  }
- if(response.status===403&&result.message==='Проверь код класса'){retry('Код класса не подошёл. Введи его ещё раз.');return}
+ if(response.status===429){retry('Слишком много отправок. Подожди минуту и попробуй снова.');return}
  if(response.status===400){retry('Проверь имя и фамилию. Сохрани результат в PDF и покажи учителю.');return}
  throw Error()
  }catch{retry('Отправка не подтверждена. Попробуй ещё раз или сохрани результат в PDF.')}
  finally{clearTimeout(timer)}
  }
- form.onsubmit=e=>{e.preventDefault();const code=form.elements.pass.value.trim();if(code.length<8){msg.textContent='В коде должно быть хотя бы 8 символов.';return}form.reset();send(code)};
- if(classCode){const code=classCode;classCode='';send(code)}
- else retry('Чтобы отправить результат учителю, введи код своего класса.')
+ form.onsubmit=e=>{e.preventDefault();send()};
+ send()
 }
 function login(u){
  user=u;write('sessionStorage',active,u);
  id=key+[u.cls,u.last,u.first].join('|').toLowerCase().replaceAll('ё','е');
  progress=read('localStorage',id)||{n:0,started:false,wrong:[],help:[],inputs:[],correct:false};
 }
-function logout(){classCode='';write('sessionStorage',active,null);user=null;progress=null;draw()}
+function logout(){write('sessionStorage',active,null);user=null;progress=null;draw()}
 function norm(v){return v.toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'').trim()}
 function match(v,a){
  let z=norm(v);if(/^\d+$/.test(a)){z=z.replace(/\s/g,'');return /^\d+$/.test(z)&&Number(z)===Number(a)}
@@ -345,13 +343,13 @@ function draw(){
  if(!user){
  main.insertAdjacentHTML('beforeend',`<div class="start-form"><div class="paper"><h2>Начнём тренировку</h2>В каждой теме сначала разберём пример, потом решим пять заданий. После ошибки можно открыть подсказку и попробовать снова.
  <form autocomplete="off"><div class="pairs"><label>Имя<input name="first" required maxlength="45" autocapitalize="words"></label><label>Фамилия<input name="last" required maxlength="50" autocapitalize="words"></label></div>
- <label>Класс<select name="cls" required><option value="">Выбери класс</option><option>5А</option><option>5Б</option></select></label><label>Код класса, если его дал учитель<input id="classPass" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"></label><div role="alert" class="error"></div><button class="primary">Начать или продолжить →</button></form>
- <div class="note">Прогресс сохраняется в этом браузере. Если введёшь код, после завершения учителю автоматически отправятся имя, фамилия, класс и результат. Без кода можно заниматься и отправить результат в конце.</div></div></div>`);
- $('form').onsubmit=e=>{e.preventDefault();let u=Object.fromEntries(new FormData(e.target));for(let k of ['first','last']){u[k]=u[k].trim().replace(/\s+/g,' ');if(!/^[\p{L}][\p{L} '-]*$/u.test(u[k])){$('.error').textContent='Проверь имя и фамилию. Введи их буквами.';return}}classCode=$('#classPass').value.trim();if(classCode&&classCode.length<8){$('.error').textContent='Проверь код класса или оставь поле пустым.';return}login(u);draw()};return}
+ <label>Класс<select name="cls" required><option value="">Выбери класс</option><option>5А</option><option>5Б</option></select></label><div role="alert" class="error"></div><button class="primary">Начать или продолжить →</button></form>
+ <div class="note">Прогресс сохраняется в этом браузере. После завершения учителю автоматически отправятся имя, фамилия, класс и результат. В конце проверь, что появилось подтверждение отправки.</div></div></div>`);
+ $('form').onsubmit=e=>{e.preventDefault();let u=Object.fromEntries(new FormData(e.target));for(let k of ['first','last']){u[k]=u[k].trim().replace(/\s+/g,' ');if(!/^[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z '’-]*$/u.test(u[k])){$('.error').textContent='Проверь имя и фамилию. Введи их буквами.';return}}login(u);draw()};return}
  let p=progress,n=p.n,b=blocks[Math.floor(n/5)],m=n%5,full=user.last+' '+user.first+', '+user.cls;
  if(!saved)$('.warn').textContent='Сохранение недоступно. Не закрывай страницу.';
  if(n===50){
- main.insertAdjacentHTML('beforeend',`<div class="paper finish"><div class="success">Тренажёр №1 успешно пройден!</div><h2 class="person"></h2><div class="score">50 из 50</div><p>Все задания решены верно</p>${[['Тем завершено','10 из 10'],['С первой попытки',50-p.wrong.filter(Boolean).length],['С подсказкой',p.help.filter(Boolean).length],['Дата',p.date]].map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('')}<div id="delivery"><p id="deliveryStatus" role="status" class="note"></p><form id="retryReport" autocomplete="off" hidden style="display:none"><label>Код класса<input name="pass" required maxlength="64" autocapitalize="off" spellcheck="false"></label><button class="primary">Отправить учителю</button></form></div><button class="primary" id="print">Печать или сохранение в PDF</button><button id="leave">Другой ученик</button><button class="plain" id="clear">Удалить мои данные и начать заново</button></div>`);
+ main.insertAdjacentHTML('beforeend',`<div class="paper finish"><div class="success">Тренажёр №1 успешно пройден!</div><h2 class="person"></h2><div class="score">50 из 50</div><p>Все задания решены верно</p>${[['Тем завершено','10 из 10'],['С первой попытки',50-p.wrong.filter(Boolean).length],['С подсказкой',p.help.filter(Boolean).length],['Дата',p.date]].map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('')}<div id="delivery"><p id="deliveryStatus" role="status" class="note"></p><form id="retryReport" autocomplete="off" hidden style="display:none"><button class="primary">Повторить отправку</button></form></div><button class="primary" id="print">Печать или сохранение в PDF</button><button id="leave">Другой ученик</button><button class="plain" id="clear">Удалить мои данные и начать заново</button></div>`);
  $('.person').textContent=full;delivery(p);$('#print').onclick=()=>window.print();$('#leave').onclick=logout;$('#clear').onclick=()=>{if(confirm('Удалить результат и все ответы из этого браузера?')){try{localStorage.removeItem(id)}catch{}logout()}};return}
  let t=b.tasks[m],count=n+Number(p.correct);
  main.insertAdjacentHTML('beforeend',`<div class="frame"><div class="side"><div class="row"><b class="gold">Решено</b><b>${count} из 50</b></div><div class="track"><i style="width:${count*2}%"></i></div><div class="list">${blocks.map((x,i)=>'<div class="step '+(b===x?'now':count>=5*(i+1)?'done':'')+'">'+(count>=5*(i+1)?'✓ ':'')+'№'+x.no+' '+x.title+'</div>').join('')}</div></div><div class="paper"><div class="taskline"><strong>ВПР №${b.no}</strong><span>${p.started?'Задание '+(m+1)+' из 5':'Тема '+(1+Math.floor(n/5))+' из 10'}</span></div><div id="body"></div></div></div><div class="row"><span class="person note"></span><button class="plain" style="width:auto" id="leave">Сменить ученика</button></div>`);
