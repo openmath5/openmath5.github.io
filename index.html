@@ -385,7 +385,7 @@ let root=document.documentElement.style,gs=l?Object.keys(data[s]):[],i=gs.indexO
 let accent=i>=0?colors[j]:l?l[2]:'#efa186';
 root.setProperty('--accent',accent);root.setProperty('--ink',inks[j]||'#27232a');
 document.querySelector('#favicon').href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 40"><g fill="'+accent+'">'+document.querySelector('.logo svg').innerHTML.replace(/fill="[^"]+"/g,'')+'</g></svg>');
-if(s==='train'&&g==='5'){vpr();return}if(s==='train'){training();return}if(!l){home();if(!s)main.insertAdjacentHTML('beforeend',trainerLink);return}
+if(s==='train'&&g==='5'){vpr();return}if(s==='train'){training();return}if(!l){home();if(!s)main.insertAdjacentHTML('beforeend',trainerLink+'<a href="./teacher.html" style="display:block;text-align:center;padding:24px 12px;font-weight:600;text-decoration:underline;text-underline-offset:5px">Кабинет учителя</a>');return}
 document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#/'+s)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 let url='#/'+s,base=url+'/'+g;
 let html=`<div class="crumb"><a href="#/">Главная</a> / ${i<0?'<strong>'+l[1]+'</strong>':'<a href="'+url+'">'+l[1]+'</a> / <strong>'+label(g)+'</strong>'}</div>`;
