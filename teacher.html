@@ -1,0 +1,106 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://functions.yandexcloud.net; form-action 'none'; base-uri 'none'">
+<title>Кабинет учителя · OpenMath</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:#203730;font:16px/1.5 system-ui,sans-serif}
+header{background:#1e302d;color:white}nav,main{width:min(1120px,93%);margin:auto}nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:74px;justify-content:space-between}a{color:inherit}nav a{text-decoration:none;font-size:23px;font-weight:800}nav span{color:#ffbd95}main{padding:30px 0}article,details,.box{background:white;border:1px solid #dde4de;border-radius:20px;padding:clamp(16px,3vw,30px);margin-bottom:18px}article{max-width:490px;margin:6vh auto}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;letter-spacing:-.03em;margin:8px 0 22px}p,small{color:#50635d}small{font-size:14px}button,input,select{font:inherit;border:1px solid #bed1c8;border-radius:11px;background:white;padding:11px;color:inherit;max-width:100%;min-width:0}button,summary{font-weight:650;cursor:pointer}button{background:#216151;color:white;border:0;padding:12px 18px}button:hover{filter:brightness(.91)}button:disabled{opacity:.55}button.alt{background:#e5efeb;color:#174e41}article input,article button{width:100%;margin:7px 0 13px}article details{padding:13px;margin:12px 0}article label{font-weight:600}.line>*{flex:auto}details input{width:80px}#groups{margin-bottom:17px}#groups button[aria-pressed=false]{background:white;color:#36564b;border:1px solid #d6e0d9}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #e6ebe7}th{font-size:14px;color:#47675d}td b{display:inline-block;text-align:center;padding:3px 12px;border-radius:10px}.g5{background:#d6f1df}.g4{background:#fff0af}.g3{background:#ffdfbe}.g2{background:#ffd8d4}#stats{font-weight:600}output{display:block;color:#9c381e;overflow-wrap:anywhere}#q{width:170px}#notice{color:#854011}
+@media(max-width:680px){#groups{gap:5px}#groups button{padding:10px 4px}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #d2e0db;padding:14px 0}td{border:0;padding:3px;font-size:15px;white-space:normal;overflow-wrap:anywhere}td:first-child,td:nth-child(2){grid-column:span 3}td:first-child{font-weight:bold;font-size:17px}td:nth-child(2){font-size:14px;color:#536861}td:nth-child(3){grid-column:span 2}td:nth-child(n+3):before{content:attr(data-label);display:block;font-size:12px;color:#536861}td:last-child{grid-column:span 2}table,tbody{display:block}}
+</style>
+<header><nav><a href="./">Open<span>Math</span></a><button hidden id="exit">Выйти</button></nav></header>
+<main><article id="gate"><small>OPENMATH &nbsp; / &nbsp; РЕЗУЛЬТАТЫ</small><h1>Кабинет учителя</h1>
+<form id="login"><label>Пароль<input required type="password" id="pwd" autocomplete="current-password"></label><button>Войти</button></form><output id="error"></output>
+<details id="setup"><summary>Первоначальная настройка</summary><p>Создай пароль на своём устройстве. Сохрани его в менеджере паролей. Не отправляй его в чат и не показывай на скриншотах.</p>
+<button id="gen" class="alt">Создать пароль</button>
+<div hidden id="pair"><label>1. Пароль для входа<input readonly type="password" id="pass"></label><button class="alt" data-copy="pass">Скопировать пароль</button>
+<label>2. Значение для TEACHER_HASH<input readonly id="hash"></label><button class="alt" data-copy="hash">Скопировать значение</button>
+<small>В Яндекс Cloud Functions сохрани только второе значение. Создание новой пары здесь само по себе не меняет доступ.</small></div></details></article>
+<section hidden id="desk"><small>КАБИНЕТ УЧИТЕЛЯ</small><h1>Результаты тренировок</h1><div id="groups" class="line"></div>
+<div class="box"><strong id="title"></strong><p id="info"></p>
+<div class="line"><input id="q" type="search" aria-label="Поиск ученика" placeholder="Поиск по имени"><select id="sort" aria-label="Сортировка"><option>Сначала новые</option><option>По фамилии</option><option>Сначала высокие баллы</option><option>Сначала низкие баллы</option></select><button class="alt" id="refresh">Обновить</button><button id="excel" disabled>Скачать Excel</button></div>
+<p id="stats" role="status"></p><output id="notice"></output><div class="scroll"><table hidden id="table"><thead><tr></tr></thead><tbody></tbody></table></div></div>
+<details><summary>Границы оценок</summary><p>Минимальный процент верных ответов с первой попытки. Ниже границы тройки ставится 2. Настройки сохраняются в этом браузере для всех классов.</p>
+<form id="limits" class="line"><label>5 от <input type="number" required min="3" max="100" value="90"> %</label><label>4 от <input type="number" required min="2" max="99" value="70"> %</label><label>3 от <input type="number" required min="1" max="98" value="50"> %</label><button>Применить</button></form><output id="saved"></output></details>
+<small>Имена вводят сами ученики. Каждая завершённая попытка отображается отдельно. Не оставляй кабинет открытым на общем компьютере. Сеанс завершится через 15 минут.</small></section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''),enc=new TextEncoder();
+$('setup').open=location.hash==='#setup';
+$('gen').onclick=async()=>{
+ const p=hex(crypto.getRandomValues(new Uint8Array(24)));
+ $('pass').value=p;$('hash').value=hex(await crypto.subtle.digest('SHA-256',enc.encode(p)));$('pair').hidden=false;$('gen').hidden=true;
+};
+document.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=async()=>{const f=$(btn.dataset.copy);try{await navigator.clipboard.writeText(f.value);btn.textContent='Скопировано'}catch{f.type='text';f.select();btn.textContent='Выбери «Скопировать»'}});
+let secret='',group='5А',rows=[],shown=[],ver=0,timer,busy=false,limits=[90,70,50],control;
+const valid=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isInteger)&&a[0]<=100&&a[0]>a[1]&&a[1]>a[2]&&a[2]>0;
+try{let l=JSON.parse(localStorage.getItem('om.limits'));if(valid(l))limits=l}catch{}
+const inputs=[...$('limits').querySelectorAll('input')];inputs.forEach((v,i)=>v.value=limits[i]);
+$('limits').onsubmit=e=>{e.preventDefault();const a=inputs.map(i=>+i.value);if(!valid(a))return $('saved').textContent='Границы должны убывать от 5 к 3.';limits=a;render();try{localStorage.setItem('om.limits',JSON.stringify(a));$('saved').textContent='Сохранено'}catch{$('saved').textContent='Применено на время сеанса'}};
+const heads=['Ученик','Получено (МСК)','С первой попытки','С подсказкой','Процент','Оценка'];
+for(let h of heads){let t=document.createElement('th');t.textContent=h;document.querySelector('thead tr').append(t)}
+function logout(){
+ clearTimeout(timer);ver++;control?.abort();secret='';rows=[];shown=[];$('q').value=$('pwd').value=$('pass').value=$('hash').value='';$('pair').hidden=true;$('gen').hidden=false;$('desk').hidden=$('exit').hidden=true;$('gate').hidden=false;$('setup').open=false;$('error').textContent='';$('stats').textContent='';document.querySelector('tbody').replaceChildren();$('login').querySelector('button').disabled=false
+}
+$('exit').onclick=logout;window.addEventListener('pagehide',logout);
+async function api(data){
+ control=new AbortController();let c=control,t=setTimeout(()=>c.abort(),35000);
+ try{
+ const r=await fetch('https://functions.yandexcloud.net/d4ent31mt26o1sm06k1t',{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal:c.signal,body:JSON.stringify(data)});
+ const j=await r.json();if(!r.ok||!j.ok)throw Error(j.message||'Проверь версию функции и права доступа.');return j
+ }finally{clearTimeout(t)}
+}
+$('login').onsubmit=async e=>{
+ e.preventDefault();let p=$('pwd').value.trim(),v=++ver;$('error').textContent='';$('login').querySelector('button').disabled=true;
+ try{await api({action:'login',password:p});if(v!==ver)return;logout();secret=p;timer=setTimeout(logout,900000);$('gate').hidden=true;$('desk').hidden=$('exit').hidden=false;loadGroup(group)}
+ catch(err){if(v===ver)$('error').textContent=err.message}
+ finally{$('login').querySelector('button').disabled=false}
+};
+for(let g of ['5А','5Б','7А','7Б','7В','9А']){let b=document.createElement('button');b.textContent=g;b.onclick=()=>loadGroup(g);$('groups').append(b)}
+async function loadGroup(g){
+ const v=++ver;control?.abort();group=g;rows=[];busy=true;$('q').value='';$('notice').textContent='';$('title').textContent=g+' · Математика · ВПР №1';
+ $('info').textContent=g.startsWith('5')?'Время указано по Москве. Процент рассчитан по первой попытке.':'Для этого класса отправка из тренажёра ещё не подключена.';
+ for(let b of $('groups').children)b.setAttribute('aria-pressed',String(b.textContent===g));
+ render();let cursor='',skip=0;
+ try{do{let j=await api({action:'results',password:secret,cls:g,cursor});if(v!==ver)return;
+ if(!Array.isArray(j.rows)||cursor&&cursor===j.cursor)throw Error('Проверь версию функции.');
+ rows.push(...j.rows);skip+=j.skipped;cursor=j.cursor;render()
+ }while(cursor);
+ if(skip)$('notice').textContent='Пропущено отчётов другого формата — '+skip;
+ }catch(e){if(v!==ver)return;rows=[];$('notice').textContent=e.message}
+ busy=false;render()
+}
+$('refresh').onclick=()=>loadGroup(group);$('q').oninput=$('sort').onchange=render;
+function render(){
+ let q=$('q').value.trim().toLowerCase(),body=document.querySelector('tbody');body.replaceChildren();
+ let data=rows.filter(r=>r[0].toLowerCase().includes(q)).sort([(a,b)=>b[1].localeCompare(a[1]),(a,b)=>a[0].localeCompare(b[0],'ru'),(a,b)=>b[2]-a[2],(a,b)=>a[2]-b[2]][$('sort').selectedIndex]);
+ shown=data.map(([n,d,a,h])=>[n,d.slice(0,10).split('-').reverse().join('.')+' '+d.slice(11),a,h,a*2,2+limits.filter(l=>a*2>=l).length]);
+ $('table').hidden=$('excel').disabled=busy||!shown.length;
+ $('stats').textContent=busy?'Загружаю… '+rows.length:shown.length?'Попыток — '+shown.length+' · Средний результат — '+Math.round(shown.reduce((a,r)=>a+r[4],0)/shown.length)+'%':$('notice').textContent?'':q?'Совпадений нет':'Завершённых работ пока нет';
+ if(busy)return;
+ for(let r of shown){let tr=body.insertRow();r.forEach((x,i)=>{let td=tr.insertCell();td.dataset.label=heads[i];let el=i===5?td.appendChild(document.createElement('b')):td;el.textContent=x+(i===2?' / 50':i===4?'%':'');if(i===5)el.className='g'+x})}
+}
+function zip(files){
+ const u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)];
+ let parts=[],central=[],offset=0,count=0;
+ for(let [name,text] of Object.entries(files)){
+  let path=enc.encode(name),data=enc.encode(text),crc=-1;
+  for(let b of data){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  const info=[20,0,0,0,0,0,0,0,33,0,...u32(~crc),...u32(data.length),...u32(data.length),...u16(path.length),0,0];
+  const header=new Uint8Array([80,75,3,4,...info,...path]);
+  parts.push(header,data);central.push(80,75,1,2,20,0,...info,0,0,0,0,0,0,0,0,0,0,...u32(offset),...path);offset+=header.length+data.length;count++;
+ }
+ return new Blob([...parts,new Uint8Array(central),new Uint8Array([80,75,5,6,0,0,0,0,...u16(count),...u16(count),...u32(central.length),...u32(offset),0,0])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+}
+$('excel').onclick=()=>{
+ const ns='http://schemas.openxmlformats.org/',sheet=ns+'spreadsheetml/2006/main',rel=ns+'officeDocument/2006/relationships',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+ const relationship=(kind,target)=>`<Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${rel}/${kind}" Target="${target}"/></Relationships>`;
+ let list=[['Класс','Тренажёр',...heads.slice(0,2),'С первой попытки из 50','С подсказкой из 50','Результат, %','Оценка'],...shown.map(r=>[group,'ВПР №1',...r])];
+ let xml=list.map((row,i)=>'<row r="'+(i+1)+'">'+row.map(x=>typeof x==='number'?'<c><v>'+x+'</v></c>':'<c t="inlineStr"><is><t>'+x.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</t></is></c>').join('')+'</row>').join('');
+ const file=zip({
+ '[Content_Types].xml':`<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${mime}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${mime}worksheet+xml"/></Types>`,
+ '_rels/.rels':relationship('officeDocument','xl/workbook.xml'),
+ 'xl/workbook.xml':`<workbook xmlns="${sheet}" xmlns:r="${rel}"><sheets><sheet name="Результаты" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+ 'xl/_rels/workbook.xml.rels':relationship('worksheet','worksheets/sheet1.xml'),
+ 'xl/worksheets/sheet1.xml':`<worksheet xmlns="${sheet}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><cols>${[11,15,34,25,29,25,20,13].map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')}</cols><sheetData>${xml}</sheetData><autoFilter ref="A1:H${list.length}"/></worksheet>`
+ });
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='OpenMath-'+group+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+</script></html>
