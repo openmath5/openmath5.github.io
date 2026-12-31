@@ -366,7 +366,7 @@ function draw(){
  if(!user){
  main.insertAdjacentHTML('beforeend',`<div class="start-form"><div class="paper"><h2>Начнём тренировку</h2>В каждой теме сначала разберём пример, потом решим пять заданий. После ошибки можно открыть подсказку и попробовать снова.
  <form autocomplete="off"><div class="pairs"><label>Имя<input name="first" required maxlength="45" autocapitalize="words"></label><label>Фамилия<input name="last" required maxlength="50" autocapitalize="words"></label></div>
- <label>Класс<select name="cls" required><option value="">Выбери класс</option><option>5А</option><option>5Б</option></select></label><div role="alert" class="error"></div><button class="primary">Начать или продолжить →</button></form>
+ <label>Класс<select name="cls" required><option value="">Выбери класс</option><option>5А</option><option>5Б</option><option>5В</option></select></label><div role="alert" class="error"></div><button class="primary">Начать или продолжить →</button></form>
  <div class="note">Прогресс сохраняется в этом браузере. После завершения учитель увидит имя, фамилию, класс, результат, первые ошибки, подсказки и время на задания. В конце проверь, что появилось подтверждение отправки.</div></div></div>`);
  $('form').onsubmit=e=>{e.preventDefault();let u=Object.fromEntries(new FormData(e.target));for(let k of ['first','last']){u[k]=u[k].trim().replace(/\s+/g,' ');if(!/^[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z '’-]*$/u.test(u[k])){$('.error').textContent='Проверь имя и фамилию. Введи их буквами.';return}}login(u);draw()};return}
  let p=progress,n=p.n,b=blocks[Math.floor(n/5)],m=n%5,full=user.last+' '+user.first+', '+user.cls;
