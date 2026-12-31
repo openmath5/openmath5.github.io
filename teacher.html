@@ -50,7 +50,7 @@ async function api(data){
  }finally{clearTimeout(t)}
 }
 let registry={},total=50,catalog=[],flat=[],device=null,meta={},etag='',modern=false,tab=0,work='ВПР-1',expired=0,exportRows=[],saving=false,failed=false;
-const tabs=['Работы','По темам','Список класса','Корзина'],groups=['5А','5Б','7А','7Б','7В','9А'];
+const tabs=['Работы','По темам','Список класса','Корзина'],groups=['5А','5Б','5В','7А','7Б','7В','9А'];
 function el(parent,tag,txt,cls){
  const x=document.createElement(tag);if(txt!=null)x.textContent=txt;if(cls)x.className=cls;parent.append(x);return x
 }
