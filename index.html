@@ -153,7 +153,38 @@ main.vpr{--bg:#f5d894;--ink:#46320f;width:min(94%,1020px);padding-bottom:60px}
 .vpr .taskline span{font-size:clamp(14px,2vw,17px);color:#dadde2;font-weight:600}
 .vpr #body h2{font-size:clamp(29px,4.2vw,42px);line-height:1.12;letter-spacing:-.035em;margin:18px 0 16px;text-wrap:balance;hyphens:auto}
 @media(max-width:420px){.vpr #body h2{font-size:clamp(26px,7.5vw,31px)}}
-@media print{#delivery{display:none!important}}main.inf7{--bg:#e7b5bb}.inf7 button.primary{background:var(--bg);color:#39212c}.inf7 button.primary:hover{background:#ffdae0}.inf7 .example,.inf7 .hint{background:#392e36}.inf7 .compare{display:grid;grid-template-columns:1fr 1.15fr;gap:12px}.inf7 .compare>div>div,.inf7 .question+div>div>div{padding:5px 0}.inf7 .phrase,.inf7 .signal{padding:16px 10px;text-align:center;background:#191d21;border-radius:12px;font-size:21px;margin:12px 0}.inf7 .signal{font:bold clamp(14px,3.8vw,26px) monospace;color:#ffe1e7;white-space:nowrap}.inf7 .codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:5px;text-align:center}.inf7 .codes>div{background:#36333b;border-radius:8px}.inf7 .codes b{font: bold 20px monospace;color:var(--bg)}.inf7 summary{cursor:pointer}.inf7 .compare{font-size:clamp(15px,3.7vw,18px)}@media(max-width:420px){.inf7 .compare{grid-template-columns:1fr}.inf7 .compare>div+div{border-top:1px solid #67646a}.inf7 .introbar{padding:12px}.inf7 .introbar .figure{flex-basis:60px}}</style><link id="favicon" rel="icon">
+@media print{#delivery{display:none!important}}main.inf7{--bg:#e7b5bb}.inf7 button.primary{background:var(--bg);color:#39212c}.inf7 button.primary:hover{background:#ffdae0}.inf7 .example,.inf7 .hint{background:#392e36}.inf7 .compare{display:grid;grid-template-columns:1fr 1.15fr;gap:12px}.inf7 .compare>div>div,.inf7 .question+div>div>div{padding:5px 0}.inf7 .phrase,.inf7 .signal{padding:16px 10px;text-align:center;background:#191d21;border-radius:12px;font-size:21px;margin:12px 0}.inf7 .signal{font:bold clamp(14px,3.8vw,26px) monospace;color:#ffe1e7;white-space:nowrap}.inf7 .codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:5px;text-align:center}.inf7 .codes>div{background:#36333b;border-radius:8px}.inf7 .codes b{font: bold 20px monospace;color:var(--bg)}.inf7 summary{cursor:pointer}.inf7 .compare{font-size:clamp(15px,3.7vw,18px)}@media(max-width:420px){.inf7 .compare{grid-template-columns:1fr}.inf7 .compare>div+div{border-top:1px solid #67646a}.inf7 .introbar{padding:12px}.inf7 .introbar .figure{flex-basis:60px}}main.oge{--bg:#acd1e4;--ink:#172e42}
+.oge .introbar,.oge button.primary{background-color:var(--bg);color:var(--ink)}
+.oge button.primary:hover{background:#d7efff}
+.oge .example{background:#263b47}
+.oge .math9{text-align:center;color:#d4efff;font:600 clamp(21px,4vw,27px) Georgia,serif;margin:20px auto}
+.oge .frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;font:1.04em Georgia,serif}
+.oge .frac span:first-child{border-bottom:1.5px solid;padding:0 4px 2px}
+.oge .geo{display:block;width:min(100%,310px);margin:10px auto;stroke:#a8daec;stroke-width:2;fill:none;stroke-linejoin:round}
+.oge .geo polygon{fill:#acd1e418}
+.oge .geo text{font:italic 17px Georgia;fill:white;stroke:none;text-anchor:middle;dominant-baseline:middle}
+.oge .fields,.oge .graphs{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:8px}
+.oge .graphs svg,.oge .lens svg{width:100%;display:block}
+.oge .graphs>div{text-align:center;color:var(--bg)}
+.oge .lens{max-width:370px;margin:12px auto;text-align:center}
+.oge .lens input{accent-color:var(--bg);padding:0;cursor:pointer;height:32px}
+.oge .lens output{font-variant-numeric:tabular-nums;color:#ffce86}
+.oge label.pick{display:flex;align-items:center;gap:10px;border:1px solid #57616a;border-radius:12px;padding:12px;font-weight:500;cursor:pointer}
+.oge .pick:has(:checked){background:#284655;border-color:var(--bg)}
+.oge .pick input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--bg)}
+.oge .minus{padding:0;width:38px;flex:none;margin-top:7px;min-height:47px;font-size:19px}
+.oge .fields .units{gap:4px}
+.oge .fields input{padding:12px 5px;text-align:center}
+.oge .side .step{padding:5px 0}
+.oge .lens button{width:auto;margin:4px 2px;padding:8px}
+.oge .lens .graphkey{font-size:15px}
+.oge .source{font-size:13px;color:#aab8c5;margin-top:16px}
+@media(max-width:520px){.oge .fields{grid-template-columns:1fr 1fr}.oge .graphs{gap:4px}.oge .paper{padding:15px}.oge .introbar .figure{flex-basis:54px}.oge .introbar{padding:14px}.oge .frame{gap:12px}.oge .fields input{text-align:left;padding-left:9px}}
+.oge .fields:has(select){grid-template-columns:repeat(3,1fr)}
+.oge .lens output{display:inline;color:#ffce86}
+.oge .graphs>div[data-curve]{cursor:pointer}
+.oge .graphs>div[data-curve]:hover svg{outline:2px solid var(--bg);border-radius:8px}
+</style><link id="favicon" rel="icon">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="clean"><feComponentTransfer><feFuncA type="linear" slope="7" intercept="-5.75"/></feComponentTransfer></filter></svg><header><nav aria-label="Основное меню">
 <a href="#/" class="logo"><svg width="37" height="40" viewBox="0 0 36 40" aria-hidden="true"><path fill="#ffc2a3" d="M1 10 18 1 35 10 28 14 18 9 8 14Z"/><path fill="#dc7756" d="M1 10 8 14V26L18 31V39L1 30Z"/><path fill="#f2a17e" d="M35 10 28 14V26L18 31V39L35 30Z"/><path fill="#ffb394" d="M11 16V24L18 20 25 24V16L18 12Z"/></svg>OpenMath</a>
 <a href="#/">Главная</a><a href="#/math">Математика</a><a href="#/it">Информатика</a><a href="#/ai">Курс ИИ</a><a href="#/about">О проекте</a>
@@ -194,7 +225,7 @@ const practices=[[7,'it','ВПР по информатике'],[5,'math','ВПР
 function training(){
  main.className='training';
  document.querySelectorAll('nav a').forEach(a=>a.removeAttribute('aria-current'));
- main.innerHTML='<div class="crumb"><a href="#/">Главная</a> / <strong>Тренажёр</strong></div><h1>Тренажёр</h1><div class="practice">'+practices.map(([grade,subject,exam])=>`<${grade!==9?'a href="#/train/'+grade+'"':'div'} class="session ${subject}" style="--bg:${colors[grade-5]};--ink:${inks[grade-5]}"><h2>Тренажёр №1</h2><b>${grade} класс</b><span>${exam}</span>${figure(grade-5)}</${grade!==9?"a":"div"}>`).join('')+'</div>';
+ main.innerHTML='<div class="crumb"><a href="#/">Главная</a> / <strong>Тренажёр</strong></div><h1>Тренажёр</h1><div class="practice">'+practices.map(([grade,subject,exam])=>`<${'a href="#/train/'+grade+'"'} class="session ${subject}" style="--bg:${colors[grade-5]};--ink:${inks[grade-5]}"><h2>Тренажёр №1</h2><b>${grade} класс</b><span>${exam}</span>${figure(grade-5)}</a>`).join('')+'</div>';
  document.title='Тренажёр — OpenMath';scrollTo(0,0)
 }
 
@@ -304,7 +335,7 @@ function tick(){
 }
 function pauseTime(){if(ticking){tick();if(progress===ticking.p)save();ticking=null}}
 function startTime(p,n){
- if(main.classList.contains('inf7')||document.hidden||p.correct||!p.started||n>=50||!main.querySelector('#body form'))return;
+ if(main.className!=='vpr'||document.hidden||p.correct||!p.started||n>=50||!main.querySelector('#body form'))return;
  p.elapsed??=[];p.elapsed[n]??=0;ticking={p,n,start:performance.now()}
 }
 setInterval(()=>{if(ticking){tick();save()}},10000);
@@ -1468,13 +1499,813 @@ function draw(){
 return draw
 })();
 
+const oge9=(()=>{const blocks=[
+ {
+  "no": 6,
+  "title": "Дроби",
+  "tasks": [
+   {
+    "src": "6.3",
+    "text": "Вычисли.<div class=\"math9\">5,2 · 3,1</div>",
+    "ans": "16.12",
+    "why": "52 · 31 = 1612. Отделяем две цифры справа.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "6.5",
+    "text": "Вычисли.<div class=\"math9\"><span class=\"frac\"><span>1</span><span>2</span></span> + <span class=\"frac\"><span>11</span><span>10</span></span></div>",
+    "ans": "1.6",
+    "why": "5/10 + 11/10 = 16/10.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "6.8",
+    "text": "Вычисли.<div class=\"math9\"><span class=\"frac\"><span>21</span><span>2</span></span> : <span class=\"frac\"><span>3</span><span>5</span></span></div>",
+    "ans": "17.5",
+    "why": "Умножаем на обратную дробь. 21/2 · 5/3 = 35/2.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   }
+  ]
+ },
+ {
+  "no": 7,
+  "title": "Числовая прямая",
+  "tasks": [
+   {
+    "src": "7.5",
+    "text": "Какая разность отрицательна?",
+    "ans": "3",
+    "why": "Точка c левее b, поэтому c меньше b.",
+    "art": "<svg class=\"geo\" viewBox=\"0 0 300 70\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 45L285 45\"/><polygon points=\"285,45 278,42 278,48\"/><circle fill=\"#acd1e4\" cx=\"44\" cy=\"45\" r=\"3\"/><text x=\"44\" y=\"29\">c</text><circle fill=\"#acd1e4\" cx=\"123\" cy=\"45\" r=\"3\"/><text x=\"123\" y=\"29\">b</text><circle fill=\"#acd1e4\" cx=\"249\" cy=\"45\" r=\"3\"/><text x=\"249\" y=\"29\">a</text></svg>",
+    "opts": [
+     "a − b",
+     "a − c",
+     "c − b",
+     "Ни одна"
+    ],
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "7.11",
+    "text": "Между какими соседними целыми числами лежит <span class=\"frac\"><span>160</span><span>11</span></span>?",
+    "ans": "3",
+    "why": "14 · 11 = 154, а 15 · 11 = 165.",
+    "art": "",
+    "opts": [
+     "12 и 13",
+     "13 и 14",
+     "14 и 15",
+     "15 и 16"
+    ],
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "7.12",
+    "text": "Какое число больше <span class=\"frac\"><span>8</span><span>3</span></span> и меньше <span class=\"frac\"><span>11</span><span>4</span></span>?",
+    "ans": "1",
+    "why": "Границы равны 2,(6) и 2,75.",
+    "art": "",
+    "opts": [
+     "2,7",
+     "2,8",
+     "2,9",
+     "3"
+    ],
+    "unit": "",
+    "kind": "num"
+   }
+  ]
+ },
+ {
+  "no": 8,
+  "title": "Степени и корни",
+  "tasks": [
+   {
+    "src": "8.1",
+    "text": "Вычисли.<div class=\"math9\">2⁻⁹ · (2⁷)²</div>",
+    "ans": "32",
+    "why": "Показатель равен −9 + 7 · 2 = 5.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "8.15",
+    "text": "Вычисли.<div class=\"math9\">(√8 − √2) · √2</div>",
+    "ans": "2",
+    "why": "√16 − 2 = 4 − 2.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "8.22",
+    "text": "Вычисли при a = 3.<div class=\"math9\">a⁶ · a¹⁹ : a²²</div>",
+    "ans": "27",
+    "why": "a⁶⁺¹⁹⁻²² = a³.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   }
+  ]
+ },
+ {
+  "no": 9,
+  "title": "Уравнения",
+  "tasks": [
+   {
+    "src": "9.1",
+    "text": "Найди x.<div class=\"math9\">x + 3 = −9x</div>",
+    "ans": "-0.3",
+    "why": "10x = −3, поэтому x = −3/10.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "9.10",
+    "text": "Запиши меньший корень.<div class=\"math9\">x² = 5x</div>",
+    "ans": "0",
+    "why": "x(x − 5) = 0. Корни 0 и 5.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "9.12",
+    "text": "Запиши больший корень.<div class=\"math9\">x² − 8x + 12 = 0</div>",
+    "ans": "6",
+    "why": "(x − 2)(x − 6) = 0. Корни 2 и 6.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   }
+  ]
+ },
+ {
+  "no": 10,
+  "title": "Вероятность",
+  "tasks": [
+   {
+    "src": "10.1",
+    "text": "Из 30 равновозможных исходов 27 благоприятны для события A. Чему равна вероятность A?",
+    "ans": "0.9",
+    "why": "27/30 = 9/10.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "10.4",
+    "text": "Среди десяти разных пазлов три с машинами, остальные с городами. Их раздают случайно, по одному каждому из десяти детей. С какой вероятностью Мише достанется машина?",
+    "ans": "0.3",
+    "why": "Подходят 3 подарка из 10.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "10.7",
+    "text": "В лотке 18 чёрных и 22 синих маркера. Какова вероятность наугад достать синий?",
+    "ans": "0.55",
+    "why": "22/(18 + 22) = 22/40.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   }
+  ]
+ },
+ {
+  "no": 11,
+  "title": "Графики функций",
+  "tasks": [
+   {
+    "src": "11.3",
+    "text": "Подбери формулу к каждому графику.",
+    "ans": "312",
+    "why": "А возрастает. Б пересекает ось y ниже нуля, В — выше.",
+    "art": "",
+    "opts": [
+     "y = −2x − 1",
+     "y = −2x + 1",
+     "y = 2x + 1"
+    ],
+    "unit": "",
+    "kind": "match"
+   },
+   {
+    "src": "11.5",
+    "text": "Для каждой параболы y = ax² + bx + c выбери знаки коэффициентов.",
+    "ans": "231",
+    "why": "Знак a задаёт направление ветвей, c — ординату пересечения с вертикальной осью.",
+    "art": "",
+    "opts": [
+     "a > 0, c > 0",
+     "a < 0, c > 0",
+     "a > 0, c < 0"
+    ],
+    "unit": "",
+    "kind": "match"
+   },
+   {
+    "src": "11.8",
+    "text": "Подбери формулу к каждому графику.",
+    "ans": "123",
+    "why": "А — гипербола, Б — парабола, В — прямая.",
+    "art": "",
+    "opts": [
+     "y = 2/x",
+     "y = −x²",
+     "y = 2x"
+    ],
+    "unit": "",
+    "kind": "match"
+   }
+  ]
+ },
+ {
+  "no": 12,
+  "title": "Расчёты по формулам",
+  "tasks": [
+   {
+    "src": "12.1",
+    "text": "Колодец из n колец стоит C = 6000 + 4100n рублей. Сколько заплатят за колодец из четырёх колец?",
+    "ans": "22400",
+    "why": "6000 + 4100 · 4 = 22 400.",
+    "art": "",
+    "opts": null,
+    "unit": "руб.",
+    "kind": "num"
+   },
+   {
+    "src": "12.4",
+    "text": "Переведи −100 °C в градусы Фаренгейта по формуле F = 1,8C + 32.",
+    "ans": "-148",
+    "why": "1,8 · (−100) + 32 = −180 + 32.",
+    "art": "",
+    "opts": null,
+    "unit": "°F",
+    "kind": "num"
+   },
+   {
+    "src": "12.7",
+    "text": "Энергия P = mgh равна 980 Дж. Найди массу m в килограммах, если h = 5 м и g = 9,8 м/с².",
+    "ans": "20",
+    "why": "m = 980/(9,8 · 5) = 980/49.",
+    "art": "",
+    "opts": null,
+    "unit": "кг",
+    "kind": "num"
+   }
+  ]
+ },
+ {
+  "no": 13,
+  "title": "Неравенства",
+  "tasks": [
+   {
+    "src": "13.1",
+    "text": "Реши неравенство.<div class=\"math9\">−3 − x < 4x + 7</div>",
+    "ans": "2",
+    "why": "−10 < 5x, значит x > −2.",
+    "art": "",
+    "opts": [
+     "(−∞; −0,8)",
+     "(−2; +∞)",
+     "(−∞; −2)",
+     "(−0,8; +∞)"
+    ],
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "13.2",
+    "text": "Какие x удовлетворяют обоим условиям?<div class=\"math9\">x + 3 ≥ −2<br>x + 1,1 ≥ 0</div>",
+    "ans": "2",
+    "why": "Общая часть лучей x ≥ −5 и x ≥ −1,1 начинается в −1,1.",
+    "art": "",
+    "opts": [
+     "[−5; +∞)",
+     "[−1,1; +∞)",
+     "[−5; −1,1]",
+     "(−∞; −5]"
+    ],
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "13.5",
+    "text": "Реши неравенство.<div class=\"math9\">x − x² < 0</div>",
+    "ans": "4",
+    "why": "Произведение x(1 − x) отрицательно вне отрезка от 0 до 1.",
+    "art": "",
+    "opts": [
+     "(0; 1)",
+     "(0; +∞)",
+     "(1; +∞)",
+     "(−∞; 0) ∪ (1; +∞)"
+    ],
+    "unit": "",
+    "kind": "num"
+   }
+  ]
+ },
+ {
+  "no": 15,
+  "title": "Треугольники",
+  "tasks": [
+   {
+    "src": "15.1",
+    "text": "Два угла треугольника равны 28° и 93°. Сколько градусов в третьем?",
+    "ans": "59",
+    "why": "180° − 28° − 93° = 59°.",
+    "art": "",
+    "opts": null,
+    "unit": "°",
+    "kind": "num"
+   },
+   {
+    "src": "15.10",
+    "text": "В треугольнике ABC медиана BM равна 11, AC = 12. Найди AM.",
+    "ans": "6",
+    "why": "M делит AC пополам.",
+    "art": "<svg class=\"geo\" viewBox=\"0 0 300 180\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"30,145 135,25 270,145\"/><path d=\"M135 25L150 145\"/><text x=\"30\" y=\"165\">A</text><text x=\"135\" y=\"17\">B</text><text x=\"270\" y=\"165\">C</text><text x=\"150\" y=\"165\">M</text></svg>",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "15.18",
+    "text": "Найди площадь прямоугольного треугольника с катетами 4 и 9.",
+    "ans": "18",
+    "why": "Половина произведения катетов равна 4 · 9 : 2.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   }
+  ]
+ },
+ {
+  "no": 16,
+  "title": "Окружности",
+  "tasks": [
+   {
+    "src": "16.1",
+    "text": "AC и BD — диаметры окружности с центром O. Известно, что ∠AOD = 44°. Найди ∠ACB в градусах.",
+    "ans": "68",
+    "why": "∠AOB = 180° − 44° = 136°. Вписанный угол ACB вдвое меньше.",
+    "art": "<svg class=\"geo\" viewBox=\"0 0 300 225\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"150\" cy=\"110\" r=\"83\"/><path d=\"M73.04 78.91L226.96 141.09\"/><path d=\"M226.96 78.91L73.04 141.09\"/><path d=\"M226.96 78.91L226.96 141.09\"/><circle fill=\"#acd1e4\" cx=\"73.04\" cy=\"78.91\" r=\"3\"/><text x=\"57.28\" y=\"72.54\">A</text><circle fill=\"#acd1e4\" cx=\"226.96\" cy=\"78.91\" r=\"3\"/><text x=\"242.72\" y=\"72.54\">B</text><circle fill=\"#acd1e4\" cx=\"226.96\" cy=\"141.09\" r=\"3\"/><text x=\"242.72\" y=\"147.46\">C</text><circle fill=\"#acd1e4\" cx=\"73.04\" cy=\"141.09\" r=\"3\"/><text x=\"57.28\" y=\"147.46\">D</text><circle fill=\"#acd1e4\" cx=\"150\" cy=\"110\" r=\"3\"/><text x=\"159\" y=\"126\">O</text></svg>",
+    "opts": null,
+    "unit": "°",
+    "kind": "num"
+   },
+   {
+    "src": "16.9",
+    "text": "Окружность описана около равностороннего треугольника со стороной 2√3. Найди её радиус.",
+    "ans": "2",
+    "why": "Для равностороннего треугольника R = a/√3.",
+    "art": "<svg class=\"geo\" viewBox=\"0 0 300 225\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"150\" cy=\"110\" r=\"83\"/><path d=\"M78.12 151.5L150.0 27.0\"/><path d=\"M150.0 27.0L221.88 151.5\"/><path d=\"M221.88 151.5L78.12 151.5\"/><path d=\"M150 110L150.0 27.0\"/><circle fill=\"#acd1e4\" cx=\"78.12\" cy=\"151.5\" r=\"3\"/><text x=\"63.4\" y=\"160.0\">A</text><circle fill=\"#acd1e4\" cx=\"150.0\" cy=\"27.0\" r=\"3\"/><text x=\"150.0\" y=\"10.0\">B</text><circle fill=\"#acd1e4\" cx=\"221.88\" cy=\"151.5\" r=\"3\"/><text x=\"236.6\" y=\"160.0\">C</text><circle fill=\"#acd1e4\" cx=\"150\" cy=\"110\" r=\"3\"/><text x=\"159\" y=\"126\">O</text></svg>",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "16.17",
+    "text": "Вершины ABCD лежат на окружности. Углы ABD и CAD равны 25° и 41° соответственно. Найди ∠ABC.",
+    "ans": "66",
+    "why": "∠CBD = ∠CAD по общей дуге CD. Получаем 25° + 41°.",
+    "art": "<svg class=\"geo\" viewBox=\"0 0 300 225\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"150\" cy=\"110\" r=\"83\"/><path d=\"M67.32 102.77L197.61 42.01\"/><path d=\"M197.61 42.01L199.95 176.29\"/><path d=\"M199.95 176.29L91.31 168.69\"/><path d=\"M91.31 168.69L67.32 102.77\"/><path d=\"M197.61 42.01L91.31 168.69\"/><path d=\"M67.32 102.77L199.95 176.29\"/><circle fill=\"#acd1e4\" cx=\"67.32\" cy=\"102.77\" r=\"3\"/><text x=\"50.38\" y=\"101.28\">A</text><circle fill=\"#acd1e4\" cx=\"197.61\" cy=\"42.01\" r=\"3\"/><text x=\"207.36\" y=\"28.08\">B</text><circle fill=\"#acd1e4\" cx=\"199.95\" cy=\"176.29\" r=\"3\"/><text x=\"210.18\" y=\"189.86\">C</text><circle fill=\"#acd1e4\" cx=\"91.31\" cy=\"168.69\" r=\"3\"/><text x=\"79.29\" y=\"180.71\">D</text><circle fill=\"#acd1e4\" cx=\"150\" cy=\"110\" r=\"3\"/><text x=\"159\" y=\"126\">O</text></svg>",
+    "opts": null,
+    "unit": "°",
+    "kind": "num"
+   }
+  ]
+ },
+ {
+  "no": 17,
+  "title": "Четырёхугольники",
+  "tasks": [
+   {
+    "src": "17.1",
+    "text": "У параллелограмма есть угол 26°. Чему равен его больший угол?",
+    "ans": "154",
+    "why": "Соседние углы в сумме дают 180°.",
+    "art": "",
+    "opts": null,
+    "unit": "°",
+    "kind": "num"
+   },
+   {
+    "src": "17.21",
+    "text": "Найди диагональ квадрата со стороной 2√2.",
+    "ans": "4",
+    "why": "Диагональ равна стороне, умноженной на √2.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "17.27",
+    "text": "Два угла равнобедренной трапеции в сумме дают 46°. Найди наибольший угол.",
+    "ans": "157",
+    "why": "Острые углы равны по 23°. Каждый тупой равен 180° − 23°.",
+    "art": "",
+    "opts": null,
+    "unit": "°",
+    "kind": "num"
+   }
+  ]
+ },
+ {
+  "no": 18,
+  "title": "Задачи на сетке",
+  "tasks": [
+   {
+    "src": "18.1",
+    "text": "Сторона клетки равна 1. Найди длину большей диагонали ромба.",
+    "ans": "6",
+    "why": "По горизонтали между вершинами 6 клеток.",
+    "art": "<svg class=\"geo\" viewBox=\"0 0 300 195\" xmlns=\"http://www.w3.org/2000/svg\"><g opacity=\".35\" stroke-width=\"1\"><path d=\"M30 5L30 185\"/><path d=\"M60 5L60 185\"/><path d=\"M90 5L90 185\"/><path d=\"M120 5L120 185\"/><path d=\"M150 5L150 185\"/><path d=\"M180 5L180 185\"/><path d=\"M210 5L210 185\"/><path d=\"M240 5L240 185\"/><path d=\"M270 5L270 185\"/><path d=\"M30 5L270 5\"/><path d=\"M30 35L270 35\"/><path d=\"M30 65L270 65\"/><path d=\"M30 95L270 95\"/><path d=\"M30 125L270 125\"/><path d=\"M30 155L270 155\"/><path d=\"M30 185L270 185\"/></g><polygon points=\"60,95 150,35 240,95 150,155\"/></svg>",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "18.2",
+    "text": "Сторона клетки равна 1. Найди длину большего катета.",
+    "ans": "4",
+    "why": "Вертикальный катет равен 3, горизонтальный — 4.",
+    "art": "<svg class=\"geo\" viewBox=\"0 0 300 195\" xmlns=\"http://www.w3.org/2000/svg\"><g opacity=\".35\" stroke-width=\"1\"><path d=\"M30 5L30 185\"/><path d=\"M60 5L60 185\"/><path d=\"M90 5L90 185\"/><path d=\"M120 5L120 185\"/><path d=\"M150 5L150 185\"/><path d=\"M180 5L180 185\"/><path d=\"M210 5L210 185\"/><path d=\"M240 5L240 185\"/><path d=\"M270 5L270 185\"/><path d=\"M30 5L270 5\"/><path d=\"M30 35L270 35\"/><path d=\"M30 65L270 65\"/><path d=\"M30 95L270 95\"/><path d=\"M30 125L270 125\"/><path d=\"M30 155L270 155\"/><path d=\"M30 185L270 185\"/></g><polygon points=\"90,35 90,125 210,125\"/></svg>",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "18.3",
+    "text": "Сторона клетки равна 1. Найди длину средней линии треугольника, параллельной AC.",
+    "ans": "2",
+    "why": "AC = 4, а средняя линия вдвое короче.",
+    "art": "<svg class=\"geo\" viewBox=\"0 0 300 195\" xmlns=\"http://www.w3.org/2000/svg\"><g opacity=\".35\" stroke-width=\"1\"><path d=\"M30 5L30 185\"/><path d=\"M60 5L60 185\"/><path d=\"M90 5L90 185\"/><path d=\"M120 5L120 185\"/><path d=\"M150 5L150 185\"/><path d=\"M180 5L180 185\"/><path d=\"M210 5L210 185\"/><path d=\"M240 5L240 185\"/><path d=\"M270 5L270 185\"/><path d=\"M30 5L270 5\"/><path d=\"M30 35L270 35\"/><path d=\"M30 65L270 65\"/><path d=\"M30 95L270 95\"/><path d=\"M30 125L270 125\"/><path d=\"M30 155L270 155\"/><path d=\"M30 185L270 185\"/></g><polygon points=\"90,125 120,35 210,125\"/><text x=\"78\" y=\"144\">A</text><text x=\"120\" y=\"23\">B</text><text x=\"222\" y=\"144\">C</text></svg>",
+    "opts": null,
+    "unit": "",
+    "kind": "num"
+   }
+  ]
+ },
+ {
+  "no": 19,
+  "title": "Высказывания",
+  "tasks": [
+   {
+    "src": "19.1",
+    "text": "Выбери верное утверждение.",
+    "ans": "1",
+    "why": "Срабатывает признак подобия по двум углам. У ромба диагонали могут отличаться, а tg 60° больше 1.",
+    "art": "",
+    "opts": [
+     "Треугольники с попарно равными углами подобны.",
+     "У каждого ромба одинаковые диагонали.",
+     "Тангенс всякого острого угла меньше 1."
+    ],
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "19.1.55",
+    "text": "Выбери верное утверждение.",
+    "ans": "2",
+    "why": "Формула площади прямоугольника — ab. Трапеция бывает неравнобедренной, а у тупоугольного треугольника центр описанной окружности снаружи.",
+    "art": "",
+    "opts": [
+     "У всякой трапеции равны боковые стороны.",
+     "Перемножив соседние стороны прямоугольника, получим его площадь.",
+     "У любого треугольника центр описанной окружности внутри него."
+    ],
+    "unit": "",
+    "kind": "num"
+   },
+   {
+    "src": "19.2",
+    "text": "Отметь все верные утверждения.",
+    "ans": "13",
+    "why": "Равные диагонали параллелограмма гарантируют прямоугольник. Его соседние стороны могут отличаться.",
+    "art": "",
+    "opts": [
+     "Из точки вне прямой можно провести параллельную ей прямую.",
+     "Параллелограмм с одинаковыми диагоналями обязательно ромб.",
+     "Все точки окружности удалены от её центра на длину радиуса."
+    ],
+    "unit": "",
+    "kind": "multi"
+   }
+  ]
+ },
+ {
+  "no": 20,
+  "title": "Алгебра",
+  "tasks": [
+   {
+    "src": "20.2",
+    "text": "Реши уравнение. Впиши корни в любом порядке.<div class=\"math9\">x³ + 4x² = 9x + 36</div>",
+    "ans": "-4; -3; 3",
+    "why": "(x + 4)(x² − 9) = 0. Раскладываем разность квадратов.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "roots"
+   },
+   {
+    "src": "20.12",
+    "text": "Реши систему. Введи каждую пару в отдельной строке.<div class=\"math9\">5x² + y² = 36<br>10x² + 2y² = 36x</div>",
+    "ans": "(2; -4), (2; 4)",
+    "why": "Удвоим первое равенство. Тогда 36x = 72, x = 2. Подстановка даёт y² = 16.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "pairs"
+   },
+   {
+    "src": "20.17",
+    "text": "Реши неравенство. Выбери множество решений.<div class=\"math9\">(7 − x)(x² − 49) ≥ 0</div>",
+    "ans": "2",
+    "why": "−(x − 7)²(x + 7) ≥ 0 при x ≤ −7 и в отдельной точке x = 7.",
+    "art": "",
+    "opts": [
+     "[−7; 7]",
+     "(−∞; −7] ∪ {7}",
+     "[−7; +∞)",
+     "(−∞; −7) ∪ (7; +∞)"
+    ],
+    "unit": "",
+    "kind": "num"
+   }
+  ]
+ },
+ {
+  "no": 21,
+  "title": "Текстовые задачи",
+  "tasks": [
+   {
+    "src": "21.1",
+    "text": "Два велосипедиста стартуют вместе на дистанции 224 км. Первый быстрее на 2 км/ч и финиширует на 2 ч раньше. С какой скоростью ехал второй?",
+    "ans": "14",
+    "why": "Пусть v — скорость второго. Из 224/v − 224/(v + 2) = 2 получаем v² + 2v − 224 = 0. Положительный корень равен 14.",
+    "art": "",
+    "opts": null,
+    "unit": "км/ч",
+    "kind": "num"
+   },
+   {
+    "src": "21.12",
+    "text": "На путь в 72 км вверх по реке катеру потребовалось на 2 часа больше, чем на возвращение. Течение движется со скоростью 3 км/ч. Найди собственную скорость катера.",
+    "ans": "15",
+    "why": "72/(v − 3) − 72/(v + 3) = 2. Тогда v² − 9 = 216. Условию v > 3 удовлетворяет 15.",
+    "art": "",
+    "opts": null,
+    "unit": "км/ч",
+    "kind": "num"
+   },
+   {
+    "src": "21.20",
+    "text": "Два рабочих получили по заказу на 180 деталей. Первый делает за час на 5 деталей больше и тратит на свой заказ на 3 часа меньше. Сколько деталей за час делает первый?",
+    "ans": "20",
+    "why": "180/(v − 5) − 180/v = 3. Значит v(v − 5) = 300. Подходит v = 20.",
+    "art": "",
+    "opts": null,
+    "unit": "шт/ч",
+    "kind": "num"
+   }
+  ]
+ },
+ {
+  "no": 22,
+  "title": "Построение графика",
+  "tasks": [
+   {
+    "src": "22.11",
+    "text": "<div class=\"math9\">y = |x² + 5x + 6|</div>Сколько максимум точек пересечения может быть у графика с горизонтальной прямой?",
+    "ans": "Б; 4",
+    "why": "Участок параболы между −3 и −2 отражается вверх. При 0 < m < 0,25 прямая пересекает график четыре раза.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "graph"
+   },
+   {
+    "src": "22.7",
+    "text": "<div class=\"math9\">y = <span class=\"frac\"><span>(x² + 3x) · |x|</span><span>x + 3</span></span></div>При каком m горизонтальная прямая y = m не имеет с графиком общих точек?",
+    "ans": "В; -9",
+    "why": "Получаем y = x|x| при x ≠ −3. В точке (−3; −9) разрыв, других точек на этом уровне нет.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "graph"
+   },
+   {
+    "src": "22.9",
+    "text": "<div class=\"math9\">y = |x|(x − 1) − 2x</div>Найди все m, при которых прямая y = m пересекает график ровно в двух точках.",
+    "ans": "А; -2,25; 2,25",
+    "why": "Справа y = x² − 3x, слева y = −x² − 3x. Уровни вершин −2,25 и 2,25 дают по два пересечения.",
+    "art": "",
+    "opts": null,
+    "unit": "",
+    "kind": "graph"
+   }
+  ]
+ }
+];
+const $=sel=>main.querySelector(sel),key='openmath.oge9.1.',active=key+'active';
+let user=null,progress=null,id='',saved=true;
+function read(store,k){try{return JSON.parse(window[store].getItem(k))}catch{return null}}
+function write(store,k,v){try{window[store].setItem(k,JSON.stringify(v))}catch{saved=false}}
+function save(){write('localStorage',id,progress);if(!saved&&$('.warn'))$('.warn').textContent='Браузер не сохраняет прогресс. Не закрывай эту страницу.'}
+let ticking=null;
+function tick(){
+ if(!ticking)return;
+ let {p,n,start}=ticking,now=performance.now();
+ if(!document.hidden && progress===p && n===p.n && !p.correct){
+ p.elapsed[n]=(p.elapsed[n]||0)+Math.min(now-start,15000)
+ }
+ ticking.start=now
+}
+function pauseTime(){if(ticking){tick();if(progress===ticking.p)save();ticking=null}}
+function startTime(p,n){
+ if(!main.classList.contains("oge")||document.hidden||p.correct||!p.started||n>=48||!main.querySelector('#body form'))return;
+ p.elapsed??=[];p.elapsed[n]??=0;ticking={p,n,start:performance.now()}
+}
+setInterval(()=>{if(ticking){tick();save()}},10000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseTime();else if(progress)startTime(progress,progress.n)});
+addEventListener('pagehide',pauseTime);
+addEventListener('pageshow',()=>{if(progress)startTime(progress,progress.n)});
+addEventListener('hashchange',pauseTime);
+function delivery(p){
+ const msg=$('#deliveryStatus'),form=$('#retryReport');
+ const student={...user}, storageKey=id;
+ if(p.delivered){msg.textContent='Результат отправлен учителю.';return}
+ if(!p.attempt){p.attempt=crypto.randomUUID().replaceAll('-','');save()}
+ function retry(text){msg.textContent=text;form.hidden=false;form.style.display='block';}
+ async function send(){
+ form.hidden=true;form.style.display='none';msg.textContent='Отправляем результат учителю…';
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+ try{
+ const core={first:student.first,last:student.last,cls:student.cls,attempt:p.attempt,n:48,firstTry:48-p.wrong.filter(Boolean).length,help:p.help.filter(Boolean).length};
+ const details=Array.from({length:48},(_,i)=>[Math.min(p.wrong[i]||0,99999),+!!p.help[i],p.elapsed?.[i]==null?-1:Math.min(604800,Math.round(p.elapsed[i]/1000)),p.misses?.[i]||'']);
+ const submit=payload=>fetch('https://functions.yandexcloud.net/d4ent31mt26o1sm06k1t',{
+ method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,
+ headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload)});
+ let response=await submit({...core,exercise:'ОГЭ-1',details});
+ 
+ const result=await response.json();
+ if(response.ok&&result.ok===true){
+ p.delivered=true;
+ if(progress===p){save()}
+ else {const old=read('localStorage',storageKey);if(old?.attempt===p.attempt)write('localStorage',storageKey,{...old,delivered:true})}
+ msg.textContent='Результат отправлен учителю.';msg.className='success';return
+ }
+ if(response.status===429){retry('Слишком много отправок. Подожди минуту и попробуй снова.');return}
+ if(response.status===400){retry('Проверь имя и фамилию. Сохрани результат в PDF и покажи учителю.');return}
+ throw Error()
+ }catch{retry('Отправка не подтверждена. Попробуй ещё раз или сохрани результат в PDF.')}
+ finally{clearTimeout(timer)}
+ }
+ form.onsubmit=e=>{e.preventDefault();send()};
+ send()
+}
+function login(u){
+ user=u;write('sessionStorage',active,u);
+ id=key+[u.cls,u.last,u.first].join('|').toLowerCase().replaceAll('ё','е');
+ progress=read('localStorage',id)||{n:0,started:false,wrong:[],help:[],inputs:[],correct:false};
+}
+function logout(){pauseTime();write('sessionStorage',active,null);user=null;progress=null;draw()}
+function draw(){
+ pauseTime();
+ main.className='vpr oge';document.documentElement.style.setProperty('--accent','#acd1e4');document.title='ОГЭ по математике, 9 класс — OpenMath';
+ document.querySelectorAll('nav a').forEach(a=>a.removeAttribute('aria-current'));
+ main.innerHTML='<div class="crumb"><a href="#/">Главная</a> / <a href="#/train">Тренажёр</a> / <strong>9 класс</strong></div><div class="introbar math"><div><b>OpenMath / 16 тем / 48 заданий</b><h1>ОГЭ по математике</h1>9 класс, тренажёр №1</div>'+figure(4)+'</div><div class="warn"></div>';
+ scrollTo(0,0);
+ if(user)login(user);if(!user&&read('sessionStorage',active))login(read('sessionStorage',active));
+ if(!user){
+ main.insertAdjacentHTML('beforeend',`<div class="start-form"><div class="paper"><h2>Начнём тренировку</h2>По три задания на каждый номер ОГЭ с 6 по 13 и с 15 по 22. Решай самостоятельно. После верного ответа откроется разбор. Для второй части приготовь тетрадь.
+ <form autocomplete="off"><div class="pairs"><label>Имя<input name="first" required maxlength="45" autocapitalize="words"></label><label>Фамилия<input name="last" required maxlength="50" autocapitalize="words"></label></div>
+ <label>Класс<select name="cls" required><option value="">Выбери класс</option><option>9А</option></select></label><div role="alert" class="error"></div><button class="primary">Начать или продолжить →</button></form>
+ <div class="note">Прогресс сохраняется в этом браузере. После завершения учитель увидит имя, фамилию, класс, результат, первые ошибки и время на задания. В конце проверь, что появилось подтверждение отправки.</div></div></div>`);
+ $('form').onsubmit=e=>{e.preventDefault();let u=Object.fromEntries(new FormData(e.target));for(let k of ['first','last']){u[k]=u[k].trim().replace(/\s+/g,' ');if(!/^[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z '’-]*$/u.test(u[k])){$('.error').textContent='Проверь имя и фамилию. Введи их буквами.';return}}login(u);draw()};return}
+ let p=progress,n=p.n,b=blocks[Math.floor(n/3)],m=n%3,full=user.last+' '+user.first+', '+user.cls;
+ if(!saved)$('.warn').textContent='Сохранение недоступно. Не закрывай страницу.';
+ if(n===48){
+ main.insertAdjacentHTML('beforeend',`<div class="paper finish"><div class="success">Тренажёр №1 успешно пройден!</div><h2 class="person"></h2><div class="score">48 из 48</div><p>Все задания решены верно</p>${[['Тем завершено','16 из 16'],['С первой попытки',48-p.wrong.filter(Boolean).length],['Дата',p.date]].map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('')}<div id="delivery"><p id="deliveryStatus" role="status" class="note"></p><form id="retryReport" autocomplete="off" hidden style="display:none"><button class="primary">Повторить отправку</button></form></div><button class="primary" id="print">Печать или сохранение в PDF</button><button id="leave">Другой ученик</button><button class="plain" id="clear">Удалить мои данные и начать заново</button></div>`);
+ $('.person').textContent=full;delivery(p);$('#print').onclick=()=>window.print();$('#leave').onclick=logout;$('#clear').onclick=()=>{if(confirm('Удалить результат и все ответы из этого браузера?')){try{localStorage.removeItem(id)}catch{}logout()}};return}
+ const t=b.tasks[m],count=n+Number(p.correct),abc='АБВ',isGraph=t.kind==='graph',match=t.kind==='match',clicked=t.opts&&!match;
+ const curves=[
+ [x=>2*x+1,x=>-2*x-1,x=>-2*x+1],
+ [x=>x*x-2,x=>x*x+1,x=>-x*x+2],
+ [x=>2/x,x=>-x*x,x=>2*x]
+ ];
+ const gx=[
+ [x=>x*x+5*x+6,x=>Math.abs(x*x+5*x+6),x=>Math.abs(x*x+5*x)-6],
+ [x=>x*x,x=>-x*Math.abs(x),x=>x*Math.abs(x)],
+ [x=>Math.abs(x)*(x-1)-2*x,x=>x*x-3*x,x=>-Math.abs(x)*(x-1)+2*x]
+ ];
+ function graph(i,big=false){
+ const fn=(isGraph?gx:curves)[m][i],size=320;
+ const [cx,cy,dx,dy,step]=isGraph?[[ -2.5,0.5,3,2,0.5],[0,0,5,12,1],[0,0,6,6,1]][m]:[0,0,5,5,1];
+ const X=x=>160+(x-cx)*150/dx,Y=y=>160-(y-cy)*150/dy;
+ let g='<rect width="320" height="320" rx="14" fill="#161c23"/>';
+ for(let a=-12;a<=12;a+=step){
+ g+='<path d="M'+X(a)+' 0v320 M0 '+Y(a)+'h320" stroke="'+(a?'#303b47':'#b0c1d1')+'" stroke-width="'+(a?1:2)+'"/>';
+ if(big&&a&&Number.isInteger(a)){
+ if(X(a)>11&&X(a)<305)g+='<text x="'+X(a)+'" y="'+(Y(0)+17)+'">'+a+'</text>';
+ if(Y(a)>20&&Y(a)<310&&a!==0&&(m!==1||a%2===0))g+='<text x="'+(X(0)-15)+'" y="'+(Y(a)+5)+'">'+a+'</text>';
+ }}
+ g+='<text x="'+(X(0)-10)+'" y="'+(Y(0)+17)+'">0</text><text x="309" y="'+(Y(0)-9)+'">x</text><text x="'+(X(0)+10)+'" y="16">y</text>';
+ let d='',pen='M';
+ for(let j=0;j<=640;j++){
+ let x=cx+(j-320)*dx/300,y=fn(x);
+ if(!Number.isFinite(y)||Math.abs(y-cy)>dy*1.1){pen='M';continue}
+ d+=pen+(j/2)+' '+Y(y).toFixed(2);pen='L'
+ }
+ g+='<path d="'+d+'" stroke="#98d8f6" stroke-width="'+(big?3:6)+'" fill="none"/>';
+ if(isGraph&&m===1)g+='<circle cx="'+X(-3)+'" cy="'+Y(fn(-3))+'" r="'+(big?5:9)+'" stroke="#98d8f6" stroke-width="3" fill="#161c23"/>';
+ if(big)g+='<path id="level" d="M0 0H320" stroke="#ffbf70" stroke-width="2" stroke-dasharray="6 3"/>';
+ return '<svg viewBox="0 0 320 320" role="img" aria-label="График '+abc[i]+'" text-anchor="middle" fill="#dae4ea" font-size="'+(big?13:23)+'">'+g+'</svg>'
+ }
+ const cards=()=>'<div class="graphs">'+[0,1,2].map(i=>'<div'+(isGraph?' data-curve="'+i+'"':'')+'>'+abc[i]+graph(i)+'</div>').join('')+'</div>';
+ const val=(label,i)=>'<label>'+label+'<div class="units"><input class="val" inputmode="decimal" maxlength="24" autocomplete="off" required><button type="button" class="minus" aria-label="Изменить знак '+label+'">±</button>'+(t.unit?'<span>'+t.unit+'</span>':'')+'</div></label>';
+ const pick=(a,kind='radio')=>a.map((v,i)=>'<label class="pick"><input name="choice" type="'+kind+'" value="'+(i+1)+'"><b>'+(isGraph?abc[i]:i+1)+'</b> '+v+'</label>').join('');
+ const fields=(labels,c=3)=>'<div class="fields" style="--cols:'+c+'">'+labels.map(val).join('')+'</div>';
+ let html=t.art;
+ if(match)html+=cards()+t.opts.map((v,i)=>'<div>'+(i+1)+') '+v+'</div>').join('')+'<div class="fields">'+[...abc].map(a=>'<label>'+a+'<select required><option value="">—</option><option>1</option><option>2</option><option>3</option></select></label>').join('')+'</div>';
+ else if(isGraph)html+='<p>Выбери график и проверь свой ответ, перемещая прямую y = m.</p>'+cards()+'<div class="graphs">'+pick(['','',''])+'</div><div class="lens" hidden><div id="canvas"></div><label class="graphkey">Прямая <output id="out9"></output><input type="range" id="range9" min="-12" max="12" value="0" step="0.05"></label><button type="button" data-dir="-1">− 0,05</button><button type="button" data-dir="1">+ 0,05</button></div>'+(m===2?fields(['m₁','m₂'],2):val(m?'Значение m':'Максимум точек',0));
+ else if(clicked)html+=pick(t.opts,t.kind==='multi'?'checkbox':'radio');
+ else if(t.kind==='roots')html+=fields(['x₁','x₂','x₃']);
+ else if(t.kind==='pairs')html+=fields(['x₁','y₁','x₂','y₂'],2);
+ else html+=val('Ответ',0);
+ main.insertAdjacentHTML('beforeend',`<div class="frame"><div class="side"><div class="row"><b class="gold">Решено</b><b>${count} из 48</b></div><div class="track"><i style="width:${count*100/48}%"></i></div><div class="list">${blocks.map((x,i)=>'<div class="step '+(b===x?'now':count>=3*(i+1)?'done':'')+'">'+(count>=3*(i+1)?'✓ ':'')+'№'+x.no+' '+x.title+'</div>').join('')}</div></div><div class="paper"><div class="taskline"><strong>ОГЭ №${b.no}</strong><span>Задание ${m+1} из 3</span></div><div id="body"><h2>${b.title}</h2>${b.no>=20?'<p class="note">Запиши полное решение в тетради. Здесь проверяется итоговый ответ.</p>':''}<div class="question">${t.text}</div><form autocomplete="off">${html}<div role="status" id="status"></div><button class="primary">${p.correct?(n===47?'Показать результат':'Дальше →'):'Проверить ответ'}</button></form><div class="source">По материалам банка ФИПИ / сборник А. Д. Остромогильского / ${t.src}</div></div></div></div><div class="row"><span class="person note"></span><button class="plain" style="width:auto" id="leave">Сменить ученика</button></div>`);
+ $('.person').textContent=full;$('#leave').onclick=logout;
+ const all=s=>Array.from(main.querySelectorAll(s)),inputs=all('.val,select'),choices=all('[name=choice]');
+ let selected=()=>choices.filter(x=>x.checked).map(x=>x.value).join('');
+ function remember(){p.inputs=inputs.map(x=>x.value);p.sel=selected();save()}
+ inputs.forEach((v,i)=>{v.value=p.inputs[i]||'';v.oninput=remember;v.disabled=p.correct});
+ all('.minus').forEach((v,i)=>{v.disabled=p.correct;v.onclick=()=>{let x=inputs[i];x.value=/^[-−]/.test(x.value)?x.value.slice(1):'-'+x.value;remember();x.focus()}});
+ function lens(){
+ if(!isGraph||!selected())return;
+ $('.lens').hidden=false;$('#canvas').innerHTML=graph(+selected()-1,true);
+ const slider=$('#range9'),lim=[2.5,12,6][m];slider.min=m===0?-1.5:-lim;slider.max=lim;slider.value=p.level??0;
+ slider.oninput=()=>{p.level=+slider.value;$('#out9').textContent='y = '+slider.value.replace('.',',');$('#level').setAttribute('transform','translate(0 '+(160+((m===0?0.5:0)-p.level)*150/[2,12,6][m])+')');save()};
+ all('[data-dir]').forEach(x=>x.onclick=()=>{slider.value=(+slider.value+0.05*x.dataset.dir).toFixed(2);slider.oninput()});slider.oninput()
+ }
+ choices.forEach(x=>{x.checked=(p.sel||'').includes(x.value);x.disabled=p.correct;x.onchange=()=>{remember();lens()}});lens();
+ all("[data-curve]").forEach((el,i)=>el.onclick=()=>choices[i].click());
+ p.started=true;startTime(p,n);
+ const status=s=>{$('#status').innerHTML=s;$('#status').scrollIntoView({block:'nearest'})};
+ if(p.correct)status('<p class="success">Верно!</p><div class="example"><b>Разбор</b><br>'+t.why+'</div>');
+ $('form').onsubmit=e=>{
+ e.preventDefault();
+ if(p.correct){p.n++;p.correct=false;p.inputs=[];p.sel='';p.level=0;if(p.n===48)p.date=new Date().toLocaleDateString('ru-RU');save();draw();return}
+ if(choices.length&&!selected())return status('Выбери вариант ответа.');
+ let vals=inputs.map(x=>x.value.trim().replace(/−/g,'-').replace(',','.'));
+ if(vals.some(x=>!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(x)))return status('Введи число. Дробную часть можно отделить запятой или точкой.');
+ let a=vals.map(Number),sort=x=>x.slice().sort((a,b)=>a-b).join('; '),given,expected=t.ans;
+ if(t.kind==='pairs')given=[0,2].map(i=>'('+a[i]+'; '+a[i+1]+')').sort().join(', ');
+ else if(isGraph)given=abc[+selected()-1]+'; '+sort(a).replaceAll('.',',');
+ else if(match)given=a.join('');
+ else given=clicked?selected():sort(a);
+ if(given===expected){pauseTime();p.correct=true;save();draw();$('form .primary').scrollIntoView({block:'nearest'})}
+ else {p.misses??=[];p.misses[n]??=given.slice(0,120);p.wrong[n]=(p.wrong[n]||0)+1;save();status('<p class="error">Ответ неверный. Попробуй ещё раз.</p>')}
+ }
+}
+return draw
+})();
+
 function render(){
 let [,s,g,mode,n]=location.hash.replace(/%E2%80%93/gi,'–').split('/'),l=lessons.find(x=>x[0]===s);
 let root=document.documentElement.style,gs=l?Object.keys(data[s]):[],i=gs.indexOf(g),ai=s==='ai',j=ai?[2,4,6][i]:Number(g)-5;
 let accent=i>=0?colors[j]:l?l[2]:'#efa186';
 root.setProperty('--accent',accent);root.setProperty('--ink',inks[j]||'#27232a');
 document.querySelector('#favicon').href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 40"><g fill="'+accent+'">'+document.querySelector('.logo svg').innerHTML.replace(/fill="[^"]+"/g,'')+'</g></svg>');
-if(s==='train'&&g==='7'){vpr7();return}if(s==='train'&&g==='5'){vpr();return}if(s==='train'){training();return}if(!l){home();if(!s)main.insertAdjacentHTML('beforeend',trainerLink+'<a href="./teacher.html" style="display:block;text-align:center;padding:24px 12px;font-weight:600;text-decoration:underline;text-underline-offset:5px">Кабинет учителя</a>');return}
+if(s==='train'&&g==='9'){oge9();return}if(s==='train'&&g==='7'){vpr7();return}if(s==='train'&&g==='5'){vpr();return}if(s==='train'){training();return}if(!l){home();if(!s)main.insertAdjacentHTML('beforeend',trainerLink+'<a href="./teacher.html" style="display:block;text-align:center;padding:24px 12px;font-weight:600;text-decoration:underline;text-underline-offset:5px">Кабинет учителя</a>');return}
 document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#/'+s)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 let url='#/'+s,base=url+'/'+g;
 let html=`<div class="crumb"><a href="#/">Главная</a> / ${i<0?'<strong>'+l[1]+'</strong>':'<a href="'+url+'">'+l[1]+'</a> / <strong>'+label(g)+'</strong>'}</div>`;
