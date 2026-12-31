@@ -153,7 +153,7 @@ main.vpr{--bg:#f5d894;--ink:#46320f;width:min(94%,1020px);padding-bottom:60px}
 .vpr .taskline span{font-size:clamp(14px,2vw,17px);color:#dadde2;font-weight:600}
 .vpr #body h2{font-size:clamp(29px,4.2vw,42px);line-height:1.12;letter-spacing:-.035em;margin:18px 0 16px;text-wrap:balance;hyphens:auto}
 @media(max-width:420px){.vpr #body h2{font-size:clamp(26px,7.5vw,31px)}}
-@media print{#delivery{display:none!important}}</style><link id="favicon" rel="icon">
+@media print{#delivery{display:none!important}}main.inf7{--bg:#e7b5bb}.inf7 button.primary{background:var(--bg);color:#39212c}.inf7 button.primary:hover{background:#ffdae0}.inf7 .example,.inf7 .hint{background:#392e36}.inf7 .compare{display:grid;grid-template-columns:1fr 1.15fr;gap:12px}.inf7 .compare>div>div,.inf7 .question+div>div>div{padding:5px 0}.inf7 .phrase,.inf7 .signal{padding:16px 10px;text-align:center;background:#191d21;border-radius:12px;font-size:21px;margin:12px 0}.inf7 .signal{font:bold clamp(14px,3.8vw,26px) monospace;color:#ffe1e7;white-space:nowrap}.inf7 .codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:5px;text-align:center}.inf7 .codes>div{background:#36333b;border-radius:8px}.inf7 .codes b{font: bold 20px monospace;color:var(--bg)}.inf7 summary{cursor:pointer}.inf7 .compare{font-size:clamp(15px,3.7vw,18px)}@media(max-width:420px){.inf7 .compare{grid-template-columns:1fr}.inf7 .compare>div+div{border-top:1px solid #67646a}.inf7 .introbar{padding:12px}.inf7 .introbar .figure{flex-basis:60px}}</style><link id="favicon" rel="icon">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="clean"><feComponentTransfer><feFuncA type="linear" slope="7" intercept="-5.75"/></feComponentTransfer></filter></svg><header><nav aria-label="Основное меню">
 <a href="#/" class="logo"><svg width="37" height="40" viewBox="0 0 36 40" aria-hidden="true"><path fill="#ffc2a3" d="M1 10 18 1 35 10 28 14 18 9 8 14Z"/><path fill="#dc7756" d="M1 10 8 14V26L18 31V39L1 30Z"/><path fill="#f2a17e" d="M35 10 28 14V26L18 31V39L35 30Z"/><path fill="#ffb394" d="M11 16V24L18 20 25 24V16L18 12Z"/></svg>OpenMath</a>
 <a href="#/">Главная</a><a href="#/math">Математика</a><a href="#/it">Информатика</a><a href="#/ai">Курс ИИ</a><a href="#/about">О проекте</a>
@@ -194,7 +194,7 @@ const practices=[[7,'it','ВПР по информатике'],[5,'math','ВПР
 function training(){
  main.className='training';
  document.querySelectorAll('nav a').forEach(a=>a.removeAttribute('aria-current'));
- main.innerHTML='<div class="crumb"><a href="#/">Главная</a> / <strong>Тренажёр</strong></div><h1>Тренажёр</h1><div class="practice">'+practices.map(([grade,subject,exam])=>`<${grade===5?'a href="#/train/5"':'div'} class="session ${subject}" style="--bg:${colors[grade-5]};--ink:${inks[grade-5]}"><h2>Тренажёр №1</h2><b>${grade} класс</b><span>${exam}</span>${figure(grade-5)}</${grade===5?"a":"div"}>`).join('')+'</div>';
+ main.innerHTML='<div class="crumb"><a href="#/">Главная</a> / <strong>Тренажёр</strong></div><h1>Тренажёр</h1><div class="practice">'+practices.map(([grade,subject,exam])=>`<${grade!==9?'a href="#/train/'+grade+'"':'div'} class="session ${subject}" style="--bg:${colors[grade-5]};--ink:${inks[grade-5]}"><h2>Тренажёр №1</h2><b>${grade} класс</b><span>${exam}</span>${figure(grade-5)}</${grade!==9?"a":"div"}>`).join('')+'</div>';
  document.title='Тренажёр — OpenMath';scrollTo(0,0)
 }
 
@@ -304,7 +304,7 @@ function tick(){
 }
 function pauseTime(){if(ticking){tick();if(progress===ticking.p)save();ticking=null}}
 function startTime(p,n){
- if(document.hidden||p.correct||!p.started||n>=50||!main.querySelector('#body form'))return;
+ if(main.classList.contains('inf7')||document.hidden||p.correct||!p.started||n>=50||!main.querySelector('#body form'))return;
  p.elapsed??=[];p.elapsed[n]??=0;ticking={p,n,start:performance.now()}
 }
 setInterval(()=>{if(ticking){tick();save()}},10000);
@@ -403,13 +403,1078 @@ function draw(){
 return draw
 })();
 
+const vpr7=(()=>{const blocks=[
+ {
+  "no": 1,
+  "title": "Устройства компьютера",
+  "rule": "Проследи путь данных. Ввод передаёт их в компьютер, вывод показывает или воспроизводит результат. Память хранит данные, процессор их обрабатывает. Одно устройство может совмещать несколько функций.",
+  "ex": "Найди устройства вывода среди 1) мыши, 2) экрана и 3) наушников. Мышь передаёт команды. Экран показывает изображение, наушники воспроизводят звук. Записываем номера по возрастанию и получаем <b>23</b>.",
+  "tasks": [
+   {
+    "type": "Ввод информации",
+    "text": "Выбери устройства ввода. Запиши номера по возрастанию.",
+    "art": "<div><div><b class=\"gold\">1)</b> сканер</div><div><b class=\"gold\">2)</b> принтер</div><div><b class=\"gold\">3)</b> процессор</div><div><b class=\"gold\">4)</b> жёсткий диск</div><div><b class=\"gold\">5)</b> колонки</div><div><b class=\"gold\">6)</b> микрофон</div><div><b class=\"gold\">7)</b> USB-накопитель</div><div><b class=\"gold\">8)</b> тачпад</div></div>",
+    "answers": [
+     "168"
+    ],
+    "hint": "Как передать компьютеру рисунок с бумаги, голос и движение пальца?",
+    "why": "Сканер оцифровывает изображение, микрофон принимает звук, тачпад передаёт движения пальца.",
+    "src": "Образец ВПР 2027",
+    "fields": [
+     "Номера без запятых"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Вывод информации",
+    "text": "Выбери устройства вывода. Запиши номера по возрастанию.",
+    "art": "<div><div><b class=\"gold\">1)</b> проектор</div><div><b class=\"gold\">2)</b> графический планшет без экрана</div><div><b class=\"gold\">3)</b> джойстик</div><div><b class=\"gold\">4)</b> SSD</div><div><b class=\"gold\">5)</b> процессор</div><div><b class=\"gold\">6)</b> микрофон</div><div><b class=\"gold\">7)</b> жёсткий диск</div><div><b class=\"gold\">8)</b> колонки</div></div>",
+    "answers": [
+     "18"
+    ],
+    "hint": "Ищи то, что позволяет увидеть картинку или услышать звук.",
+    "why": "Проектор выводит картинку на экран, колонки воспроизводят звук.",
+    "src": "ВПР 2026, комплект 3, вариант 2",
+    "fields": [
+     "Номера без запятых"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Долговременная память",
+    "text": "Выбери накопители, сохраняющие данные без питания. Запиши номера по возрастанию.",
+    "art": "<div><div><b class=\"gold\">1)</b> USB-накопитель</div><div><b class=\"gold\">2)</b> сканер</div><div><b class=\"gold\">3)</b> интерактивная сенсорная панель</div><div><b class=\"gold\">4)</b> SSD</div><div><b class=\"gold\">5)</b> мышь</div><div><b class=\"gold\">6)</b> процессор</div><div><b class=\"gold\">7)</b> жёсткий диск</div><div><b class=\"gold\">8)</b> гарнитура с микрофоном</div></div>",
+    "answers": [
+     "147"
+    ],
+    "hint": "Куда можно сохранить файл, чтобы открыть его завтра?",
+    "why": "Флешка, SSD и жёсткий диск сохраняют файлы после выключения.",
+    "src": "ВПР 2025, комплект 1, вариант 1",
+    "fields": [
+     "Номера без запятых"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Две функции",
+    "text": "Выбери устройства, совмещающие ввод и вывод. Запиши номера по возрастанию.",
+    "art": "<div><div><b class=\"gold\">1)</b> USB-накопитель</div><div><b class=\"gold\">2)</b> сканер</div><div><b class=\"gold\">3)</b> интерактивная сенсорная панель</div><div><b class=\"gold\">4)</b> SSD</div><div><b class=\"gold\">5)</b> мышь</div><div><b class=\"gold\">6)</b> процессор</div><div><b class=\"gold\">7)</b> жёсткий диск</div><div><b class=\"gold\">8)</b> гарнитура с микрофоном</div></div>",
+    "answers": [
+     "38"
+    ],
+    "hint": "Ищи сразу два направления передачи. Можно ли одновременно и говорить, и слышать?",
+    "why": "Панель показывает изображение и принимает касания. В гарнитуре есть наушники и микрофон.",
+    "src": "ВПР 2025, комплект 1, вариант 2",
+    "fields": [
+     "Номера без запятых"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Изображение",
+    "text": "Выбери устройства для вывода графики. Запиши номера по возрастанию.",
+    "art": "<div><div><b class=\"gold\">1)</b> монитор</div><div><b class=\"gold\">2)</b> клавиатура</div><div><b class=\"gold\">3)</b> мышь</div><div><b class=\"gold\">4)</b> принтер</div><div><b class=\"gold\">5)</b> процессор</div><div><b class=\"gold\">6)</b> проектор</div><div><b class=\"gold\">7)</b> модем</div><div><b class=\"gold\">8)</b> сканер</div></div>",
+    "answers": [
+     "146"
+    ],
+    "hint": "Изображение можно получить на экране, на бумаге или на стене.",
+    "why": "Монитор показывает, принтер печатает, проектор проецирует изображение.",
+    "src": 565,
+    "fields": [
+     "Номера без запятых"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Системный блок",
+    "text": "Выбери внутренние компоненты системного блока. Запиши номера по возрастанию.",
+    "art": "<div><div><b class=\"gold\">1)</b> сканер</div><div><b class=\"gold\">2)</b> принтер</div><div><b class=\"gold\">3)</b> процессор</div><div><b class=\"gold\">4)</b> встроенный жёсткий диск</div><div><b class=\"gold\">5)</b> колонки</div><div><b class=\"gold\">6)</b> микрофон</div><div><b class=\"gold\">7)</b> видеокарта</div><div><b class=\"gold\">8)</b> монитор</div></div>",
+    "answers": [
+     "347"
+    ],
+    "hint": "Мысленно отсоедини внешние устройства от корпуса.",
+    "why": "В корпусе остались процессор, внутренний накопитель и видеокарта.",
+    "src": 554,
+    "fields": [
+     "Номера без запятых"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Память компьютера",
+    "text": "Выбери запоминающие устройства и носители, включая временную память. Запиши номера по возрастанию.",
+    "art": "<div><div><b class=\"gold\">1)</b> ОЗУ</div><div><b class=\"gold\">2)</b> сканер</div><div><b class=\"gold\">3)</b> принтер</div><div><b class=\"gold\">4)</b> карта памяти</div><div><b class=\"gold\">5)</b> DVD-диск</div><div><b class=\"gold\">6)</b> монитор</div><div><b class=\"gold\">7)</b> микрофон</div><div><b class=\"gold\">8)</b> джойстик</div></div>",
+    "answers": [
+     "145"
+    ],
+    "hint": "Включи и то, где данные остаются только до отключения питания.",
+    "why": "В ОЗУ данные находятся во время работы, на карте памяти и DVD они хранятся длительно.",
+    "src": 1284,
+    "fields": [
+     "Номера без запятых"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Передача команд",
+    "text": "Выбери устройства ввода. Запиши номера по возрастанию.",
+    "art": "<div><div><b class=\"gold\">1)</b> проектор</div><div><b class=\"gold\">2)</b> графический планшет без экрана</div><div><b class=\"gold\">3)</b> джойстик</div><div><b class=\"gold\">4)</b> SSD</div><div><b class=\"gold\">5)</b> процессор</div><div><b class=\"gold\">6)</b> микрофон</div><div><b class=\"gold\">7)</b> жёсткий диск</div><div><b class=\"gold\">8)</b> колонки</div></div>",
+    "answers": [
+     "236"
+    ],
+    "hint": "Как передать линии рисунка, движение рычага и голос?",
+    "why": "Планшет передаёт штрихи, джойстик задаёт направление, микрофон принимает звук.",
+    "src": "ВПР 2026, комплект 2, вариант 1",
+    "fields": [
+     "Номера без запятых"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Разъёмы",
+    "text": "Выбери названия компьютерных портов. Запиши номера по возрастанию.",
+    "art": "<div><div><b class=\"gold\">1)</b> DVD</div><div><b class=\"gold\">2)</b> PS/2</div><div><b class=\"gold\">3)</b> DDR</div><div><b class=\"gold\">4)</b> CD</div><div><b class=\"gold\">5)</b> VGA</div><div><b class=\"gold\">6)</b> HDD</div><div><b class=\"gold\">7)</b> HDMI</div><div><b class=\"gold\">8)</b> SSD</div></div>",
+    "answers": [
+     "257"
+    ],
+    "hint": "Вспомни разъём старой клавиатуры и два разъёма для монитора.",
+    "why": "PS/2 подходит для мыши или клавиатуры, VGA и HDMI передают изображение.",
+    "src": 570,
+    "fields": [
+     "Номера без запятых"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Сборка компьютера",
+    "text": "Выбери компоненты, которые обычно установлены внутри корпуса настольного компьютера. Запиши номера по возрастанию.",
+    "art": "<div><div><b class=\"gold\">1)</b> блок питания</div><div><b class=\"gold\">2)</b> монитор</div><div><b class=\"gold\">3)</b> материнская плата</div><div><b class=\"gold\">4)</b> внешний модем</div><div><b class=\"gold\">5)</b> кулер процессора</div><div><b class=\"gold\">6)</b> внешний звуковой адаптер</div><div><b class=\"gold\">7)</b> видеокарта</div><div><b class=\"gold\">8)</b> ОЗУ</div></div>",
+    "answers": [
+     "13578"
+    ],
+    "hint": "Учти питание и охлаждение, а также платы и модули.",
+    "why": "Внутри находятся блок питания, основная плата, кулер, видеокарта и оперативная память.",
+    "src": 1066,
+    "fields": [
+     "Номера без запятых"
+    ],
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "no": 3,
+  "title": "Расширения файлов",
+  "rule": "Расширение стоит после последней точки в имени файла. Оно помогает определить формат. Для каждой буквы выбери номер типа файла. Один номер может повторяться.",
+  "ex": "А) фото.jpg, Б) песня.mp3, В) схема.png. Если 1 — звук, 2 — изображение, то jpg и png получат 2, а mp3 получит 1. Ответ <b>212</b>.",
+  "tasks": [
+   {
+    "type": "Документы и архивы",
+    "text": "Сопоставь расширения слева с типами файлов справа. Цифры могут повторяться.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> docx</div><div><b class=\"gold\">Б)</b> mp3</div><div><b class=\"gold\">В)</b> txt</div><div><b class=\"gold\">Г)</b> 7z</div><div><b class=\"gold\">Д)</b> rar</div></div><div><div><b class=\"gold\">1)</b> текст</div><div><b class=\"gold\">2)</b> звук</div><div><b class=\"gold\">3)</b> архив</div></div></div>",
+    "answers": [
+     "12133"
+    ],
+    "hint": "Начни с этой группы файлов. docx, txt — текст.",
+    "why": "docx, txt — текст<br>mp3 — звук<br>7z, rar — архив",
+    "src": "Образец ВПР 2027",
+    "fields": [
+     "Цифры в порядке АБВГД"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Фотографии и музыка",
+    "text": "Сопоставь расширения слева с типами файлов справа. Цифры могут повторяться.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> mp3</div><div><b class=\"gold\">Б)</b> png</div><div><b class=\"gold\">В)</b> 7z</div><div><b class=\"gold\">Г)</b> rar</div><div><b class=\"gold\">Д)</b> jpg</div></div><div><div><b class=\"gold\">1)</b> изображение</div><div><b class=\"gold\">2)</b> звук</div><div><b class=\"gold\">3)</b> архив</div></div></div>",
+    "answers": [
+     "21331"
+    ],
+    "hint": "Начни с этой группы файлов. png, jpg — изображение.",
+    "why": "png, jpg — изображение<br>mp3 — звук<br>7z, rar — архив",
+    "src": 1353,
+    "fields": [
+     "Цифры в порядке АБВГД"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Файлы программы",
+    "text": "Сопоставь расширения слева с типами файлов справа. Цифры могут повторяться.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> txt</div><div><b class=\"gold\">Б)</b> 7z</div><div><b class=\"gold\">В)</b> zip</div><div><b class=\"gold\">Г)</b> exe</div><div><b class=\"gold\">Д)</b> docx</div></div><div><div><b class=\"gold\">1)</b> текст</div><div><b class=\"gold\">2)</b> архив</div><div><b class=\"gold\">3)</b> программа</div></div></div>",
+    "answers": [
+     "12231"
+    ],
+    "hint": "Начни с этой группы файлов. txt, docx — текст.",
+    "why": "txt, docx — текст<br>7z, zip — архив<br>exe — программа",
+    "src": 1350,
+    "fields": [
+     "Цифры в порядке АБВГД"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Страницы сайта",
+    "text": "Сопоставь расширения слева с типами файлов справа. Цифры могут повторяться.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> html</div><div><b class=\"gold\">Б)</b> txt</div><div><b class=\"gold\">В)</b> htm</div><div><b class=\"gold\">Г)</b> docx</div><div><b class=\"gold\">Д)</b> mp3</div></div><div><div><b class=\"gold\">1)</b> текст</div><div><b class=\"gold\">2)</b> веб-страница</div><div><b class=\"gold\">3)</b> звук</div></div></div>",
+    "answers": [
+     "21213"
+    ],
+    "hint": "Начни с этой группы файлов. txt, docx — текст.",
+    "why": "txt, docx — текст<br>html, htm — веб-страница<br>mp3 — звук",
+    "src": 1345,
+    "fields": [
+     "Цифры в порядке АБВГД"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Папка проекта",
+    "text": "Сопоставь расширения слева с типами файлов справа. Цифры могут повторяться.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> txt</div><div><b class=\"gold\">Б)</b> wav</div><div><b class=\"gold\">В)</b> jpeg</div><div><b class=\"gold\">Г)</b> docx</div><div><b class=\"gold\">Д)</b> 7z</div><div><b class=\"gold\">Е)</b> rar</div><div><b class=\"gold\">Ж)</b> mp3</div></div><div><div><b class=\"gold\">1)</b> текст</div><div><b class=\"gold\">2)</b> изображение</div><div><b class=\"gold\">3)</b> звук</div><div><b class=\"gold\">4)</b> архив</div></div></div>",
+    "answers": [
+     "1321443"
+    ],
+    "hint": "Начни с этой группы файлов. txt, docx — текст.",
+    "why": "txt, docx — текст<br>jpeg — изображение<br>wav, mp3 — звук<br>7z, rar — архив",
+    "src": 1211,
+    "fields": [
+     "Цифры в порядке АБВГДЕЖ"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Презентации и звук",
+    "text": "Сопоставь расширения слева с типами файлов справа. Цифры могут повторяться.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> jpeg</div><div><b class=\"gold\">Б)</b> wav</div><div><b class=\"gold\">В)</b> zip</div><div><b class=\"gold\">Г)</b> ppt</div><div><b class=\"gold\">Д)</b> mp3</div><div><b class=\"gold\">Е)</b> rar</div><div><b class=\"gold\">Ж)</b> png</div></div><div><div><b class=\"gold\">1)</b> презентация</div><div><b class=\"gold\">2)</b> изображение</div><div><b class=\"gold\">3)</b> архив</div><div><b class=\"gold\">4)</b> звук</div></div></div>",
+    "answers": [
+     "2431432"
+    ],
+    "hint": "Начни с этой группы файлов. jpeg, png — изображение.",
+    "why": "ppt — презентация<br>jpeg, png — изображение<br>zip, rar — архив<br>wav, mp3 — звук",
+    "src": "ВПР 2025, комплект 1, вариант 1",
+    "fields": [
+     "Цифры в порядке АБВГДЕЖ"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Доклад и видео",
+    "text": "Сопоставь расширения слева с типами файлов справа. Цифры могут повторяться.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> pptx</div><div><b class=\"gold\">Б)</b> 7z</div><div><b class=\"gold\">В)</b> doc</div><div><b class=\"gold\">Г)</b> ppt</div><div><b class=\"gold\">Д)</b> zip</div><div><b class=\"gold\">Е)</b> txt</div><div><b class=\"gold\">Ж)</b> avi</div></div><div><div><b class=\"gold\">1)</b> текст</div><div><b class=\"gold\">2)</b> архив</div><div><b class=\"gold\">3)</b> презентация</div><div><b class=\"gold\">4)</b> видео</div></div></div>",
+    "answers": [
+     "3213214"
+    ],
+    "hint": "Начни с этой группы файлов. doc, txt — текст.",
+    "why": "doc, txt — текст<br>7z, zip — архив<br>pptx, ppt — презентация<br>avi — видео",
+    "src": "ВПР 2025, комплект 1, вариант 2",
+    "fields": [
+     "Цифры в порядке АБВГДЕЖ"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Веб-страницы и видео",
+    "text": "Сопоставь расширения слева с типами файлов справа. Цифры могут повторяться.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> png</div><div><b class=\"gold\">Б)</b> mpeg</div><div><b class=\"gold\">В)</b> jpg</div><div><b class=\"gold\">Г)</b> htm</div><div><b class=\"gold\">Д)</b> docx</div><div><b class=\"gold\">Е)</b> avi</div><div><b class=\"gold\">Ж)</b> txt</div></div><div><div><b class=\"gold\">1)</b> текст</div><div><b class=\"gold\">2)</b> изображение</div><div><b class=\"gold\">3)</b> веб-страница</div><div><b class=\"gold\">4)</b> видео</div></div></div>",
+    "answers": [
+     "2423141"
+    ],
+    "hint": "Начни с этой группы файлов. docx, txt — текст.",
+    "why": "docx, txt — текст<br>png, jpg — изображение<br>htm — веб-страница<br>mpeg, avi — видео",
+    "src": "ВПР 2026, комплект 2, вариант 1",
+    "fields": [
+     "Цифры в порядке АБВГДЕЖ"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Материалы для сайта",
+    "text": "Сопоставь расширения слева с типами файлов справа. Цифры могут повторяться.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> jpeg</div><div><b class=\"gold\">Б)</b> html</div><div><b class=\"gold\">В)</b> txt</div><div><b class=\"gold\">Г)</b> htm</div><div><b class=\"gold\">Д)</b> docx</div><div><b class=\"gold\">Е)</b> mp3</div><div><b class=\"gold\">Ж)</b> gif</div></div><div><div><b class=\"gold\">1)</b> изображение</div><div><b class=\"gold\">2)</b> текст</div><div><b class=\"gold\">3)</b> веб-страница</div><div><b class=\"gold\">4)</b> звук</div></div></div>",
+    "answers": [
+     "1323241"
+    ],
+    "hint": "Начни с этой группы файлов. jpeg, gif — изображение.",
+    "why": "jpeg, gif — изображение<br>txt, docx — текст<br>html, htm — веб-страница<br>mp3 — звук",
+    "src": "ВПР 2026, комплект 3, вариант 2",
+    "fields": [
+     "Цифры в порядке АБВГДЕЖ"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Электронные таблицы",
+    "text": "Сопоставь расширения слева с типами файлов справа. Цифры могут повторяться.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> zip</div><div><b class=\"gold\">Б)</b> pptx</div><div><b class=\"gold\">В)</b> xls</div><div><b class=\"gold\">Г)</b> wav</div><div><b class=\"gold\">Д)</b> ods</div><div><b class=\"gold\">Е)</b> odp</div><div><b class=\"gold\">Ж)</b> 7z</div></div><div><div><b class=\"gold\">1)</b> архив</div><div><b class=\"gold\">2)</b> презентация</div><div><b class=\"gold\">3)</b> электронная таблица</div><div><b class=\"gold\">4)</b> звук</div></div></div>",
+    "answers": [
+     "1234321"
+    ],
+    "hint": "Начни с этой группы файлов. zip, 7z — архив.",
+    "why": "zip, 7z — архив<br>pptx, odp — презентация<br>xls, ods — электронная таблица<br>wav — звук",
+    "src": 151,
+    "fields": [
+     "Цифры в порядке АБВГДЕЖ"
+    ],
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "no": 5,
+  "title": "Логические соответствия",
+  "rule": "Запиши имена по строкам, варианты по столбцам. Вычеркни невозможные пары. Если два человека беседуют друг с другом, это разные люди. Каждый вариант используется один раз.",
+  "ex": "Аня, Боря и Вера выбрали разные цвета. Аня взяла синий, Боря не взял красный. В списке 1 — красный, 2 — зелёный, 3 — синий. Ане ставим 3. Боре остаётся 2, а Вере — 1. Ответ <b>321</b>.",
+  "tasks": [
+   {
+    "type": "На выставке",
+    "text": "Светлана разговаривает с Ивановой. У каждого первая буква имени отличается от первой буквы соответствующего варианта. Сопоставь пары без повторений.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> Мария</div><div><b class=\"gold\">Б)</b> Ирина</div><div><b class=\"gold\">В)</b> Светлана</div></div><div><div><b class=\"gold\">1)</b> Миронова</div><div><b class=\"gold\">2)</b> Иванова</div><div><b class=\"gold\">3)</b> Сергеева</div></div></div>",
+    "answers": [
+     "231"
+    ],
+    "hint": "Светлана не Иванова и не Сергеева. Какая фамилия осталась?",
+    "why": "Светлана не Иванова и не Сергеева. Какая фамилия осталась? Затем по одному исключаем занятые варианты.<br>Светлана — Миронова (1)<br>Ирина — Сергеева (3)<br>Мария — Иванова (2)",
+    "src": "Образец ВПР 2027",
+    "fields": [
+     "В порядке АБВ"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "На вечеринке",
+    "text": "Маркова беседует с Галиной. У каждого первая буква имени отличается от первой буквы соответствующего варианта. Сопоставь пары без повторений.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> Юлия</div><div><b class=\"gold\">Б)</b> Марина</div><div><b class=\"gold\">В)</b> Галина</div></div><div><div><b class=\"gold\">1)</b> Гусева</div><div><b class=\"gold\">2)</b> Юдина</div><div><b class=\"gold\">3)</b> Маркова</div></div></div>",
+    "answers": [
+     "312"
+    ],
+    "hint": "В строке Галины вычеркни Гусеву и собеседницу.",
+    "why": "В строке Галины вычеркни Гусеву и собеседницу. Затем по одному исключаем занятые варианты.<br>Галина — Юдина (2)<br>Марина — Гусева (1)<br>Юлия — Маркова (3)",
+    "src": 232,
+    "fields": [
+     "В порядке АБВ"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "На пикнике",
+    "text": "Наталья встретилась с Вороновой. У каждого первая буква имени отличается от первой буквы соответствующего варианта. Сопоставь пары без повторений.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> Лариса</div><div><b class=\"gold\">Б)</b> Наталья</div><div><b class=\"gold\">В)</b> Виктория</div></div><div><div><b class=\"gold\">1)</b> Никифорова</div><div><b class=\"gold\">2)</b> Лазарева</div><div><b class=\"gold\">3)</b> Воронова</div></div></div>",
+    "answers": [
+     "321"
+    ],
+    "hint": "Исключи для Натальи фамилию на Н и фамилию подруги.",
+    "why": "Исключи для Натальи фамилию на Н и фамилию подруги. Затем по одному исключаем занятые варианты.<br>Наталья — Лазарева (2)<br>Виктория — Никифорова (1)<br>Лариса — Воронова (3)",
+    "src": 234,
+    "fields": [
+     "В порядке АБВ"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Три друга",
+    "text": "Белов поздоровался с Виктором. У каждого первая буква имени отличается от первой буквы соответствующего варианта. Сопоставь пары без повторений.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> Артем</div><div><b class=\"gold\">Б)</b> Борис</div><div><b class=\"gold\">В)</b> Виктор</div></div><div><div><b class=\"gold\">1)</b> Антонов</div><div><b class=\"gold\">2)</b> Белов</div><div><b class=\"gold\">3)</b> Воронов</div></div></div>",
+    "answers": [
+     "231"
+    ],
+    "hint": "Виктор не Белов. Убери также вариант на В.",
+    "why": "Виктор не Белов. Убери также вариант на В. Затем по одному исключаем занятые варианты.<br>Виктор — Антонов (1)<br>Борис — Воронов (3)<br>Артем — Белов (2)",
+    "src": 221,
+    "fields": [
+     "В порядке АБВ"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "На празднике",
+    "text": "Татьяна беседовала с Егоровой. У каждого первая буква имени отличается от первой буквы соответствующего варианта. Сопоставь пары без повторений.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> Валентина</div><div><b class=\"gold\">Б)</b> Татьяна</div><div><b class=\"gold\">В)</b> Елена</div></div><div><div><b class=\"gold\">1)</b> Егорова</div><div><b class=\"gold\">2)</b> Тихонова</div><div><b class=\"gold\">3)</b> Власова</div></div></div>",
+    "answers": [
+     "132"
+    ],
+    "hint": "Начни с Татьяны. Исключи фамилию собеседницы и фамилию на Т.",
+    "why": "Начни с Татьяны. Исключи фамилию собеседницы и фамилию на Т. Затем по одному исключаем занятые варианты.<br>Татьяна — Власова (3)<br>Елена — Тихонова (2)<br>Валентина — Егорова (1)",
+    "src": 229,
+    "fields": [
+     "В порядке АБВ"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "На стадионе",
+    "text": "У всех разные цвета кроссовок. Ксения и Светлана получили номера 1 и 2. Участницы в голубых и белых кроссовках получили 3 и 4. У каждого первая буква имени отличается от первой буквы соответствующего варианта. Сопоставь пары без повторений.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> Ксения</div><div><b class=\"gold\">Б)</b> Светлана</div><div><b class=\"gold\">В)</b> Галина</div><div><b class=\"gold\">Г)</b> Белла</div></div><div><div><b class=\"gold\">1)</b> красный</div><div><b class=\"gold\">2)</b> синий</div><div><b class=\"gold\">3)</b> голубой</div><div><b class=\"gold\">4)</b> белый</div></div></div>",
+    "answers": [
+     "2143"
+    ],
+    "hint": "Ксении и Светлане остаются красный и синий. Проверь первые буквы.",
+    "why": "Ксении и Светлане остаются красный и синий. Проверь первые буквы. Затем по одному исключаем занятые варианты.<br>Ксения — синий (2)<br>Светлана — красный (1)<br>Галина — белый (4)<br>Белла — голубой (3)",
+    "src": "ВПР 2025, комплект 1, вариант 1",
+    "fields": [
+     "В порядке АБВГ"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Бадминтон",
+    "text": "У каждой свой цвет формы. В одном полуфинале играли Кира и Жанна, в другом встретились участницы в зелёной и синей форме. У каждого первая буква имени отличается от первой буквы соответствующего варианта. Сопоставь пары без повторений.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> Кира</div><div><b class=\"gold\">Б)</b> Зоя</div><div><b class=\"gold\">В)</b> Соня</div><div><b class=\"gold\">Г)</b> Жанна</div></div><div><div><b class=\"gold\">1)</b> красный</div><div><b class=\"gold\">2)</b> зелёный</div><div><b class=\"gold\">3)</b> синий</div><div><b class=\"gold\">4)</b> жёлтый</div></div></div>",
+    "answers": [
+     "4321"
+    ],
+    "hint": "Кира и Жанна выбирают между красным и жёлтым. Ж и З — разные буквы.",
+    "why": "Кира и Жанна выбирают между красным и жёлтым. Ж и З — разные буквы. Затем по одному исключаем занятые варианты.<br>Кира — жёлтый (4)<br>Жанна — красный (1)<br>Зоя — синий (3)<br>Соня — зелёный (2)",
+    "src": "ВПР 2025, комплект 1, вариант 2",
+    "fields": [
+     "В порядке АБВГ"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "В лагере",
+    "text": "В одной комнате живут Ирина и Максимова, в другой — Арина и Кириллова. У каждого первая буква имени отличается от первой буквы соответствующего варианта. Сопоставь пары без повторений.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> Ирина</div><div><b class=\"gold\">Б)</b> Марина</div><div><b class=\"gold\">В)</b> Арина</div><div><b class=\"gold\">Г)</b> Карина</div></div><div><div><b class=\"gold\">1)</b> Иванова</div><div><b class=\"gold\">2)</b> Максимова</div><div><b class=\"gold\">3)</b> Александрова</div><div><b class=\"gold\">4)</b> Кириллова</div></div></div>",
+    "answers": [
+     "3412"
+    ],
+    "hint": "Ирина и Арина не могут быть ни Максимовой, ни Кирилловой. Сравни инициалы.",
+    "why": "Ирина и Арина не могут быть ни Максимовой, ни Кирилловой. Сравни инициалы. Затем по одному исключаем занятые варианты.<br>Ирина — Александрова (3)<br>Арина — Иванова (1)<br>Марина — Кириллова (4)<br>Карина — Максимова (2)",
+    "src": "ВПР 2026, комплект 2, вариант 1",
+    "fields": [
+     "В порядке АБВГ"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "День рождения",
+    "text": "В розовом пришли Софья и Егорова, в голубом — Вероника и Дмитриева. У каждого первая буква имени отличается от первой буквы соответствующего варианта. Сопоставь пары без повторений.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> Вероника</div><div><b class=\"gold\">Б)</b> Дарья</div><div><b class=\"gold\">В)</b> Екатерина</div><div><b class=\"gold\">Г)</b> Софья</div></div><div><div><b class=\"gold\">1)</b> Владимирова</div><div><b class=\"gold\">2)</b> Дмитриева</div><div><b class=\"gold\">3)</b> Егорова</div><div><b class=\"gold\">4)</b> Сергеева</div></div></div>",
+    "answers": [
+     "4321"
+    ],
+    "hint": "Софья и Вероника — две другие девочки по отношению к Егоровой и Дмитриевой.",
+    "why": "Софья и Вероника — две другие девочки по отношению к Егоровой и Дмитриевой. Затем по одному исключаем занятые варианты.<br>Вероника — Сергеева (4)<br>Софья — Владимирова (1)<br>Дарья — Егорова (3)<br>Екатерина — Дмитриева (2)",
+    "src": "ВПР 2026, комплект 3, вариант 2",
+    "fields": [
+     "В порядке АБВГ"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Выбор экзамена",
+    "text": "У всех разные предметы. Иван и сдающий обществознание уже готовы. Марк и сдающий биологию ещё готовятся. У каждого первая буква имени отличается от первой буквы соответствующего варианта. Сопоставь пары без повторений.",
+    "art": "<div class=\"compare\"><div><div><b class=\"gold\">А)</b> Олег</div><div><b class=\"gold\">Б)</b> Марк</div><div><b class=\"gold\">В)</b> Иван</div><div><b class=\"gold\">Г)</b> Борис</div></div><div><div><b class=\"gold\">1)</b> обществознание</div><div><b class=\"gold\">2)</b> история</div><div><b class=\"gold\">3)</b> биология</div><div><b class=\"gold\">4)</b> математика</div></div></div>",
+    "answers": [
+     "3241"
+    ],
+    "hint": "Ивану и Марку остаются история и математика. Посмотри на первые буквы.",
+    "why": "Ивану и Марку остаются история и математика. Посмотри на первые буквы. Затем по одному исключаем занятые варианты.<br>Марк — история (2)<br>Иван — математика (4)<br>Олег — биология (3)<br>Борис — обществознание (1)",
+    "src": 1213,
+    "fields": [
+     "В порядке АБВГ"
+    ],
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "no": 6,
+  "title": "Азбука Морзе",
+  "rule": "Точки и тире идут подряд без границ букв. Сравни начало с таблицей. Если подходит несколько кодов, проверь, получится ли прочитать остаток. Буквы могут повторяться.",
+  "ex": "Пусть М = −−, А = •−, Т = −. В записи −−•− четыре сигнала. Если известно, что букв две, то разбиение −− / •− даёт <b>МА</b>. В заданиях ниже разбиение можно найти по самой таблице.",
+  "tasks": [
+   {
+    "type": "Радиограмма 1",
+    "text": "Восстанови границы букв и расшифруй сообщение по таблице. Используй только указанные буквы.",
+    "art": "<div class=\"signal\">•−−••−••−•−−−−−</div><div class=\"codes\"><div>А<br><b>•−</b></div><div>В<br><b>•−−</b></div><div>Л<br><b>•−••</b></div><div>О<br><b>−−−</b></div><div>П<br><b>•−−•</b></div><div>Р<br><b>•−•</b></div></div>",
+    "answers": [
+     "право"
+    ],
+    "hint": "Отдели первые 4 сигнала (•−−•). Затем ищи код, который начинается с •−.",
+    "why": "Проверяем разбиение слева направо.<br>•−−• / •−• / •− / •−− / −−−<br>П / Р / А / В / О",
+    "src": "Образец ВПР 2027",
+    "fields": [
+     "Буквы без пробелов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Радиограмма 2",
+    "text": "Восстанови границы букв и расшифруй сообщение по таблице. Используй только указанные буквы.",
+    "art": "<div class=\"signal\">•−−−−−•−−••−•−−−•••</div><div class=\"codes\"><div>А<br><b>•−</b></div><div>В<br><b>•−−</b></div><div>О<br><b>−−−</b></div><div>П<br><b>•−−•</b></div><div>Р<br><b>•−•</b></div><div>С<br><b>•••</b></div></div>",
+    "answers": [
+     "вопрос"
+    ],
+    "hint": "Отдели первые 3 сигнала (•−−). Затем ищи код, который начинается с −−.",
+    "why": "Проверяем разбиение слева направо.<br>•−− / −−− / •−−• / •−• / −−− / •••<br>В / О / П / Р / О / С",
+    "src": "ВПР 2025, комплект 1, вариант 1",
+    "fields": [
+     "Буквы без пробелов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Радиограмма 3",
+    "text": "Восстанови границы букв и расшифруй сообщение по таблице. Используй только указанные буквы.",
+    "art": "<div class=\"signal\">−−−•−−••−••−•−−•−</div><div class=\"codes\"><div>А<br><b>•−</b></div><div>В<br><b>•−−</b></div><div>О<br><b>−−−</b></div><div>П<br><b>•−−•</b></div><div>Р<br><b>•−•</b></div><div>Ч<br><b>−−−•</b></div></div>",
+    "answers": [
+     "оправа"
+    ],
+    "hint": "Отдели первые 3 сигнала (−−−). Затем ищи код, который начинается с •−.",
+    "why": "Проверяем разбиение слева направо.<br>−−− / •−−• / •−• / •− / •−− / •−<br>О / П / Р / А / В / А",
+    "src": "ВПР 2025, комплект 1, вариант 2",
+    "fields": [
+     "Буквы без пробелов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Радиограмма 4",
+    "text": "Восстанови границы букв и расшифруй сообщение по таблице. Используй только указанные буквы.",
+    "art": "<div class=\"signal\">•−−•−•••••••−•−••</div><div class=\"codes\"><div>А<br><b>•−</b></div><div>В<br><b>•−−</b></div><div>Л<br><b>•−••</b></div><div>П<br><b>•−−•</b></div><div>Р<br><b>•−•</b></div><div>С<br><b>•••</b></div></div>",
+    "answers": [
+     "вассал"
+    ],
+    "hint": "Отдели первые 3 сигнала (•−−). Затем ищи код, который начинается с •−.",
+    "why": "Проверяем разбиение слева направо.<br>•−− / •− / ••• / ••• / •− / •−••<br>В / А / С / С / А / Л",
+    "src": "ВПР 2026, комплект 2, вариант 1",
+    "fields": [
+     "Буквы без пробелов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Радиограмма 5",
+    "text": "Восстанови границы букв и расшифруй сообщение по таблице. Используй только указанные буквы.",
+    "art": "<div class=\"signal\">•−−•−•−••−−•−•−•</div><div class=\"codes\"><div>А<br><b>•−</b></div><div>В<br><b>•−−</b></div><div>З<br><b>−−••</b></div><div>Л<br><b>•−••</b></div><div>П<br><b>•−−•</b></div><div>Р<br><b>•−•</b></div></div>",
+    "answers": [
+     "варвар"
+    ],
+    "hint": "Отдели первые 3 сигнала (•−−). Затем ищи код, который начинается с •−.",
+    "why": "Проверяем разбиение слева направо.<br>•−− / •− / •−• / •−− / •− / •−•<br>В / А / Р / В / А / Р",
+    "src": "ВПР 2026, комплект 3, вариант 2",
+    "fields": [
+     "Буквы без пробелов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Радиограмма 6",
+    "text": "Восстанови границы букв и расшифруй сообщение по таблице. Используй только указанные буквы.",
+    "art": "<div class=\"signal\">•−−•−−−•−••−−−••••−</div><div class=\"codes\"><div>А<br><b>•−</b></div><div>В<br><b>•−−</b></div><div>Л<br><b>•−••</b></div><div>О<br><b>−−−</b></div><div>П<br><b>•−−•</b></div><div>С<br><b>•••</b></div></div>",
+    "answers": [
+     "полоса"
+    ],
+    "hint": "Отдели первые 4 сигнала (•−−•). Затем ищи код, который начинается с −−.",
+    "why": "Проверяем разбиение слева направо.<br>•−−• / −−− / •−•• / −−− / ••• / •−<br>П / О / Л / О / С / А",
+    "src": 1184,
+    "fields": [
+     "Буквы без пробелов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Радиограмма 7",
+    "text": "Восстанови границы букв и расшифруй сообщение по таблице. Используй только указанные буквы.",
+    "art": "<div class=\"signal\">•−−••−•−−−•−•••−−−••</div><div class=\"codes\"><div>А<br><b>•−</b></div><div>З<br><b>−−••</b></div><div>Л<br><b>•−••</b></div><div>О<br><b>−−−</b></div><div>П<br><b>•−−•</b></div><div>Р<br><b>•−•</b></div></div>",
+    "answers": [
+     "пролаз"
+    ],
+    "hint": "Отдели первые 4 сигнала (•−−•). Затем ищи код, который начинается с •−.",
+    "why": "Проверяем разбиение слева направо.<br>•−−• / •−• / −−− / •−•• / •− / −−••<br>П / Р / О / Л / А / З",
+    "src": 1214,
+    "fields": [
+     "Буквы без пробелов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Радиограмма 8",
+    "text": "Восстанови границы букв и расшифруй сообщение по таблице. Используй только указанные буквы. Может получиться набор букв без смысла.",
+    "art": "<div class=\"signal\">•••−••−•••−•−••−</div><div class=\"codes\"><div>Т<br><b>−</b></div><div>А<br><b>•−</b></div><div>У<br><b>••−</b></div><div>Ж<br><b>•••−</b></div><div>Х<br><b>••••</b></div></div>",
+    "answers": [
+     "жужау"
+    ],
+    "hint": "Отдели первые 4 сигнала (•••−). Затем ищи код, который начинается с ••.",
+    "why": "Проверяем разбиение слева направо.<br>•••− / ••− / •••− / •− / ••−<br>Ж / У / Ж / А / У",
+    "src": 259,
+    "fields": [
+     "Буквы без пробелов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Радиограмма 9",
+    "text": "Восстанови границы букв и расшифруй сообщение по таблице. Используй только указанные буквы. Может получиться набор букв без смысла.",
+    "art": "<div class=\"signal\">•−•−−•−−••−••−−•</div><div class=\"codes\"><div>А<br><b>•−</b></div><div>Г<br><b>−−•</b></div><div>И<br><b>••</b></div><div>П<br><b>•−−•</b></div><div>М<br><b>−−</b></div></div>",
+    "answers": [
+     "апгаиг"
+    ],
+    "hint": "Отдели первые 2 сигнала (•−). Затем ищи код, который начинается с •−.",
+    "why": "Проверяем разбиение слева направо.<br>•− / •−−• / −−• / •− / •• / −−•<br>А / П / Г / А / И / Г",
+    "src": 258,
+    "fields": [
+     "Буквы без пробелов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Радиограмма 10",
+    "text": "Восстанови границы букв и расшифруй сообщение по таблице. Используй только указанные буквы. Может получиться набор букв без смысла.",
+    "art": "<div class=\"signal\">•−••−•−−•−−−••−−•</div><div class=\"codes\"><div>И<br><b>••</b></div><div>А<br><b>•−</b></div><div>Н<br><b>−•</b></div><div>Г<br><b>−−•</b></div><div>Ч<br><b>−−−•</b></div></div>",
+    "answers": [
+     "аингчан"
+    ],
+    "hint": "Отдели первые 2 сигнала (•−). Затем ищи код, который начинается с ••.",
+    "why": "Проверяем разбиение слева направо.<br>•− / •• / −• / −−• / −−−• / •− / −•<br>А / И / Н / Г / Ч / А / Н",
+    "src": 257,
+    "fields": [
+     "Буквы без пробелов"
+    ],
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "no": 8,
+  "title": "Объём сообщения",
+  "rule": "При равномерном кодировании N = 2ⁱ, где N — размер алфавита, i — число бит на символ. Умножь i на длину сообщения K. Для перевода из битов в байты раздели на 8.",
+  "ex": "В алфавите 8 знаков, в сообщении 24 символа. Так как 2³ = 8, на знак нужно 3 бита. Получаем 24 × 3 = 72 бита. В байтах это 72 : 8 = <b>9</b>.",
+  "tasks": [
+   {
+    "type": "Алфавит из 32 знаков",
+    "text": "В сообщении 40 символов. Алфавит содержит 32 знаков. Каждый знак кодируют одинаковым минимальным числом бит. Найди объём сообщения в байтах.",
+    "art": "",
+    "answers": [
+     "25"
+    ],
+    "hint": "2<sup>5</sup> = 32. Умножь 40 на число бит в одном символе и переведи результат в байты.",
+    "why": "На символ нужно 5 бит. Всего 40 × 5 = 200 бит. Делим на 8 и получаем 25 байт.",
+    "src": "Образец ВПР 2027",
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Алфавит из 16 знаков",
+    "text": "В сообщении 30 символов. Алфавит содержит 16 знаков. Каждый знак кодируют одинаковым минимальным числом бит. Найди объём сообщения в байтах.",
+    "art": "",
+    "answers": [
+     "15"
+    ],
+    "hint": "2<sup>4</sup> = 16. Умножь 30 на число бит в одном символе и переведи результат в байты.",
+    "why": "На символ нужно 4 бит. Всего 30 × 4 = 120 бит. Делим на 8 и получаем 15 байт.",
+    "src": "ВПР 2026, комплект 3, вариант 2",
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Алфавит из 64 знаков",
+    "text": "В сообщении 48 символов. Алфавит содержит 64 знаков. Каждый знак кодируют одинаковым минимальным числом бит. Найди объём сообщения в байтах.",
+    "art": "",
+    "answers": [
+     "36"
+    ],
+    "hint": "2<sup>6</sup> = 64. Умножь 48 на число бит в одном символе и переведи результат в байты.",
+    "why": "На символ нужно 6 бит. Всего 48 × 6 = 288 бит. Делим на 8 и получаем 36 байт.",
+    "src": "ВПР 2026, комплект 2, вариант 1",
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Алфавит из 128 знаков",
+    "text": "В сообщении 40 символов. Алфавит содержит 128 знаков. Каждый знак кодируют одинаковым минимальным числом бит. Найди объём сообщения в байтах.",
+    "art": "",
+    "answers": [
+     "35"
+    ],
+    "hint": "2<sup>7</sup> = 128. Умножь 40 на число бит в одном символе и переведи результат в байты.",
+    "why": "На символ нужно 7 бит. Всего 40 × 7 = 280 бит. Делим на 8 и получаем 35 байт.",
+    "src": "ВПР 2025, комплект 1, вариант 2",
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Алфавит из 32 знаков",
+    "text": "В сообщении 64 символов. Алфавит содержит 32 знаков. Каждый знак кодируют одинаковым минимальным числом бит. Найди объём сообщения в байтах.",
+    "art": "",
+    "answers": [
+     "40"
+    ],
+    "hint": "2<sup>5</sup> = 32. Умножь 64 на число бит в одном символе и переведи результат в байты.",
+    "why": "На символ нужно 5 бит. Всего 64 × 5 = 320 бит. Делим на 8 и получаем 40 байт.",
+    "src": "ВПР 2025, комплект 1, вариант 1",
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Алфавит из 4 знаков",
+    "text": "В сообщении 200 символов. Алфавит содержит 4 знаков. Каждый знак кодируют одинаковым минимальным числом бит. Найди объём сообщения в байтах.",
+    "art": "",
+    "answers": [
+     "50"
+    ],
+    "hint": "2<sup>2</sup> = 4. Умножь 200 на число бит в одном символе и переведи результат в байты.",
+    "why": "На символ нужно 2 бит. Всего 200 × 2 = 400 бит. Делим на 8 и получаем 50 байт.",
+    "src": 319,
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Алфавит из 8 знаков",
+    "text": "В сообщении 120 символов. Алфавит содержит 8 знаков. Каждый знак кодируют одинаковым минимальным числом бит. Найди объём сообщения в байтах.",
+    "art": "",
+    "answers": [
+     "45"
+    ],
+    "hint": "2<sup>3</sup> = 8. Умножь 120 на число бит в одном символе и переведи результат в байты.",
+    "why": "На символ нужно 3 бит. Всего 120 × 3 = 360 бит. Делим на 8 и получаем 45 байт.",
+    "src": 318,
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Алфавит из 256 знаков",
+    "text": "В сообщении 100 символов. Алфавит содержит 256 знаков. Каждый знак кодируют одинаковым минимальным числом бит. Найди объём сообщения в байтах.",
+    "art": "",
+    "answers": [
+     "100"
+    ],
+    "hint": "2<sup>8</sup> = 256. Умножь 100 на число бит в одном символе и переведи результат в байты.",
+    "why": "На символ нужно 8 бит. Всего 100 × 8 = 800 бит. Делим на 8 и получаем 100 байт.",
+    "src": 317,
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Алфавит из 128 знаков",
+    "text": "В сообщении 64 символов. Алфавит содержит 128 знаков. Каждый знак кодируют одинаковым минимальным числом бит. Найди объём сообщения в байтах.",
+    "art": "",
+    "answers": [
+     "56"
+    ],
+    "hint": "2<sup>7</sup> = 128. Умножь 64 на число бит в одном символе и переведи результат в байты.",
+    "why": "На символ нужно 7 бит. Всего 64 × 7 = 448 бит. Делим на 8 и получаем 56 байт.",
+    "src": 1106,
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Алфавит из 32 знаков",
+    "text": "В сообщении 256 символов. Алфавит содержит 32 знаков. Каждый знак кодируют одинаковым минимальным числом бит. Найди объём сообщения в байтах.",
+    "art": "",
+    "answers": [
+     "160"
+    ],
+    "hint": "2<sup>5</sup> = 32. Умножь 256 на число бит в одном символе и переведи результат в байты.",
+    "why": "На символ нужно 5 бит. Всего 256 × 5 = 1280 бит. Делим на 8 и получаем 160 байт.",
+    "src": 328,
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "no": 10,
+  "title": "Кодирование текста",
+  "rule": "Считай каждую букву, каждый пробел и знак препинания. Тире — один символ, пробелы по обе стороны от него — ещё два. Перенос строки на экране не учитывай. В одном байте 8 бит.",
+  "ex": "В строке «Идёт снег.» восемь букв, пробел и точка. Кавычки в строку не входят. При 16 битах на символ получаем 10 × 16 : 8 = <b>20 байт</b>.",
+  "tasks": [
+   {
+    "type": "Предложение 1",
+    "text": "В выбранной кодировке на каждый символ отводится 16 бит. Сколько байтов занимает предложение? Укажи номер верного варианта.",
+    "art": "<div class=\"phrase\">Мама мыла раму.</div><div><div><b class=\"gold\">1)</b> 15 байт</div><div><b class=\"gold\">2)</b> 30 байт</div><div><b class=\"gold\">3)</b> 192 байт</div><div><b class=\"gold\">4)</b> 24 байт</div></div>",
+    "answers": [
+     "2"
+    ],
+    "hint": "В строке 2 пробелов. Учти все знаки препинания, включая последний. На один символ приходится 2 байт.",
+    "why": "Букв — 12, пробелов — 2, знаков препинания — 1. Всего 15 символов. 15 × 16 : 8 = 30 байт.",
+    "src": "Образец ВПР 2027",
+    "fields": [
+     "Номер варианта"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Предложение 2",
+    "text": "В выбранной кодировке на каждый символ отводится 8 бит. Сколько байтов занимает предложение?",
+    "art": "<div class=\"phrase\">Цыплят по осени считают.</div>",
+    "answers": [
+     "24"
+    ],
+    "hint": "В строке 3 пробелов. Учти все знаки препинания, включая последний. На один символ приходится 1 байт.",
+    "why": "Букв — 20, пробелов — 3, знаков препинания — 1. Всего 24 символов. 24 × 8 : 8 = 24 байт.",
+    "src": 1076,
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Предложение 3",
+    "text": "В выбранной кодировке на каждый символ отводится 8 бит. Сколько байтов занимает предложение?",
+    "art": "<div class=\"phrase\">Тише едешь — дальше будешь.</div>",
+    "answers": [
+     "27"
+    ],
+    "hint": "В строке 4 пробелов. Учти все знаки препинания, включая последний. На один символ приходится 1 байт.",
+    "why": "Букв — 21, пробелов — 4, знаков препинания — 2. Всего 27 символов. 27 × 8 : 8 = 27 байт.",
+    "src": 754,
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Предложение 4",
+    "text": "В выбранной кодировке на каждый символ отводится 8 бит. Сколько байтов занимает предложение?",
+    "art": "<div class=\"phrase\">Плоды лета — сокровища зимы.</div>",
+    "answers": [
+     "28"
+    ],
+    "hint": "В строке 4 пробелов. Учти все знаки препинания, включая последний. На один символ приходится 1 байт.",
+    "why": "Букв — 22, пробелов — 4, знаков препинания — 2. Всего 28 символов. 28 × 8 : 8 = 28 байт.",
+    "src": "ВПР 2026, комплект 3, вариант 2",
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Предложение 5",
+    "text": "В выбранной кодировке на каждый символ отводится 16 бит. Сколько байтов занимает предложение? Укажи номер верного варианта.",
+    "art": "<div class=\"phrase\">На вкус и цвет товарища нет.</div><div><div><b class=\"gold\">1)</b> 58 байт</div><div><b class=\"gold\">2)</b> 57 байт</div><div><b class=\"gold\">3)</b> 55 байт</div><div><b class=\"gold\">4)</b> 56 байт</div></div>",
+    "answers": [
+     "4"
+    ],
+    "hint": "В строке 5 пробелов. Учти все знаки препинания, включая последний. На один символ приходится 2 байт.",
+    "why": "Букв — 22, пробелов — 5, знаков препинания — 1. Всего 28 символов. 28 × 16 : 8 = 56 байт.",
+    "src": 1380,
+    "fields": [
+     "Номер варианта"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Предложение 6",
+    "text": "В выбранной кодировке на каждый символ отводится 8 бит. Сколько байтов занимает предложение?",
+    "art": "<div class=\"phrase\">Ветер кликать — зря голос срывать.</div>",
+    "answers": [
+     "34"
+    ],
+    "hint": "В строке 5 пробелов. Учти все знаки препинания, включая последний. На один символ приходится 1 байт.",
+    "why": "Букв — 27, пробелов — 5, знаков препинания — 2. Всего 34 символов. 34 × 8 : 8 = 34 байт.",
+    "src": "ВПР 2026, комплект 2, вариант 1",
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Предложение 7",
+    "text": "В выбранной кодировке на каждый символ отводится 8 бит. Сколько байтов занимает предложение?",
+    "art": "<div class=\"phrase\">Учиться — одно, научиться — другое.</div>",
+    "answers": [
+     "35"
+    ],
+    "hint": "В строке 5 пробелов. Учти все знаки препинания, включая последний. На один символ приходится 1 байт.",
+    "why": "Букв — 26, пробелов — 5, знаков препинания — 4. Всего 35 символов. 35 × 8 : 8 = 35 байт.",
+    "src": "ВПР 2025, комплект 1, вариант 1",
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Предложение 8",
+    "text": "В выбранной кодировке на каждый символ отводится 8 бит. Сколько байтов занимает предложение?",
+    "art": "<div class=\"phrase\">Полюбишь работу — и она тебя полюбит.</div>",
+    "answers": [
+     "37"
+    ],
+    "hint": "В строке 6 пробелов. Учти все знаки препинания, включая последний. На один символ приходится 1 байт.",
+    "why": "Букв — 29, пробелов — 6, знаков препинания — 2. Всего 37 символов. 37 × 8 : 8 = 37 байт.",
+    "src": "ВПР 2025, комплект 1, вариант 2",
+    "fields": [
+     "Число байтов"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Предложение 9",
+    "text": "В выбранной кодировке на каждый символ отводится 16 бит. Сколько байтов занимает предложение? Укажи номер верного варианта.",
+    "art": "<div class=\"phrase\">Слух обо мне пройдет по всей Руси великой.</div><div><div><b class=\"gold\">1)</b> 84 байт</div><div><b class=\"gold\">2)</b> 16 байт</div><div><b class=\"gold\">3)</b> 96 байт</div><div><b class=\"gold\">4)</b> 42 байт</div></div>",
+    "answers": [
+     "1"
+    ],
+    "hint": "В строке 7 пробелов. Учти все знаки препинания, включая последний. На один символ приходится 2 байт.",
+    "why": "Букв — 34, пробелов — 7, знаков препинания — 1. Всего 42 символов. 42 × 16 : 8 = 84 байт.",
+    "src": 1354,
+    "fields": [
+     "Номер варианта"
+    ],
+    "unit": ""
+   },
+   {
+    "type": "Вес одного символа",
+    "text": "Предложение занимает 60 байт. Сколько бит отведено на один символ, если все они кодируются одинаково?",
+    "art": "<div class=\"phrase\">Роняет лес багряный свой убор.</div>",
+    "answers": [
+     "16"
+    ],
+    "hint": "Переведи 60 байт в биты. Раздели на число символов вместе с пробелами и точкой.",
+    "why": "25 букв, 4 пробела и точка дают 30 символов. 60 × 8 : 30 = 16 бит.",
+    "src": 1218,
+    "fields": [
+     "Число бит на символ"
+    ],
+    "unit": ""
+   }
+  ]
+ }
+];
+const $=sel=>main.querySelector(sel),key='openmath.vpr7.1.',active=key+'active';
+let user=null,progress=null,id='',saved=true;
+function read(store,k){try{return JSON.parse(window[store].getItem(k))}catch{return null}}
+function write(store,k,v){try{window[store].setItem(k,JSON.stringify(v))}catch{saved=false}}
+function save(){write('localStorage',id,progress);if(!saved&&$('.warn'))$('.warn').textContent='Браузер не сохраняет прогресс. Не закрывай эту страницу.'}
+let ticking=null;
+function tick(){
+ if(!ticking)return;
+ let {p,n,start}=ticking,now=performance.now();
+ if(!document.hidden && progress===p && n===p.n && !p.correct){
+ p.elapsed[n]=(p.elapsed[n]||0)+Math.min(now-start,15000)
+ }
+ ticking.start=now
+}
+function pauseTime(){if(ticking){tick();if(progress===ticking.p)save();ticking=null}}
+function startTime(p,n){
+ if(!main.classList.contains("inf7")||document.hidden||p.correct||!p.started||n>=60||!main.querySelector('#body form'))return;
+ p.elapsed??=[];p.elapsed[n]??=0;ticking={p,n,start:performance.now()}
+}
+setInterval(()=>{if(ticking){tick();save()}},10000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseTime();else if(progress)startTime(progress,progress.n)});
+addEventListener('pagehide',pauseTime);
+addEventListener('pageshow',()=>{if(progress)startTime(progress,progress.n)});
+addEventListener('hashchange',pauseTime);
+function delivery(p){
+ const msg=$('#deliveryStatus'),form=$('#retryReport');
+ const student={...user}, storageKey=id;
+ if(p.delivered){msg.textContent='Результат отправлен учителю.';return}
+ if(!p.attempt){p.attempt=crypto.randomUUID().replaceAll('-','');save()}
+ function retry(text){msg.textContent=text;form.hidden=false;form.style.display='block';}
+ async function send(){
+ form.hidden=true;form.style.display='none';msg.textContent='Отправляем результат учителю…';
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+ try{
+ const core={first:student.first,last:student.last,cls:student.cls,attempt:p.attempt,n:60,firstTry:60-p.wrong.filter(Boolean).length,help:p.help.filter(Boolean).length};
+ const details=Array.from({length:60},(_,i)=>[Math.min(p.wrong[i]||0,99999),+!!p.help[i],p.elapsed?.[i]==null?-1:Math.min(604800,Math.round(p.elapsed[i]/1000)),p.misses?.[i]||'']);
+ const submit=payload=>fetch('https://functions.yandexcloud.net/d4ent31mt26o1sm06k1t',{
+ method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,
+ headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload)});
+ let response=await submit({...core,exercise:'ИНФ-1',details});
+ 
+ const result=await response.json();
+ if(response.ok&&result.ok===true){
+ p.delivered=true;
+ if(progress===p){save()}
+ else {const old=read('localStorage',storageKey);if(old?.attempt===p.attempt)write('localStorage',storageKey,{...old,delivered:true})}
+ msg.textContent='Результат отправлен учителю.';msg.className='success';return
+ }
+ if(response.status===429){retry('Слишком много отправок. Подожди минуту и попробуй снова.');return}
+ if(response.status===400){retry('Проверь имя и фамилию. Сохрани результат в PDF и покажи учителю.');return}
+ throw Error()
+ }catch{retry('Отправка не подтверждена. Попробуй ещё раз или сохрани результат в PDF.')}
+ finally{clearTimeout(timer)}
+ }
+ form.onsubmit=e=>{e.preventDefault();send()};
+ send()
+}
+function login(u){
+ user=u;write('sessionStorage',active,u);
+ id=key+[u.cls,u.last,u.first].join('|').toLowerCase().replaceAll('ё','е');
+ progress=read('localStorage',id)||{n:0,started:false,wrong:[],help:[],inputs:[],correct:false};
+}
+function logout(){pauseTime();write('sessionStorage',active,null);user=null;progress=null;draw()}
+function norm(v){return v.toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'').trim()}
+function match(v,a){
+ let z=norm(v);if(/^\d+$/.test(a)){z=z.replace(/\s/g,'');return z===a}
+ return z.replace(/\s/g,'')===a
+}
+function draw(){
+ pauseTime();
+ main.className='vpr inf7';document.documentElement.style.setProperty('--accent','#e7b5bb');document.title='ВПР по информатике, 7 класс — OpenMath';
+ document.querySelectorAll('nav a').forEach(a=>a.removeAttribute('aria-current'));
+ main.innerHTML='<div class="crumb"><a href="#/">Главная</a> / <a href="#/train">Тренажёр</a> / <strong>7 класс</strong></div><div class="introbar it"><div><b>OpenMath / 6 тем / 60 заданий</b><h1>ВПР по информатике</h1>7 класс, тренажёр №1</div>'+figure(2)+'</div><div class="warn"></div>';
+ scrollTo(0,0);
+ if(user)login(user);if(!user&&read('sessionStorage',active))login(read('sessionStorage',active));
+ if(!user){
+ main.insertAdjacentHTML('beforeend',`<div class="start-form"><div class="paper"><h2>Начнём тренировку</h2>В каждой теме сначала разберём пример, потом решим десять заданий. После ошибки можно открыть подсказку и попробовать снова.
+ <form autocomplete="off"><div class="pairs"><label>Имя<input name="first" required maxlength="45" autocapitalize="words"></label><label>Фамилия<input name="last" required maxlength="50" autocapitalize="words"></label></div>
+ <label>Класс<select name="cls" required><option value="">Выбери класс</option><option>7А</option><option>7Б</option><option>7В</option></select></label><div role="alert" class="error"></div><button class="primary">Начать или продолжить →</button></form>
+ <div class="note">Прогресс сохраняется в этом браузере. После завершения учитель увидит имя, фамилию, класс, результат, первые ошибки, подсказки и время на задания. В конце проверь, что появилось подтверждение отправки.</div></div></div>`);
+ $('form').onsubmit=e=>{e.preventDefault();let u=Object.fromEntries(new FormData(e.target));for(let k of ['first','last']){u[k]=u[k].trim().replace(/\s+/g,' ');if(!/^[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z '’-]*$/u.test(u[k])){$('.error').textContent='Проверь имя и фамилию. Введи их буквами.';return}}login(u);draw()};return}
+ let p=progress,n=p.n,b=blocks[Math.floor(n/10)],m=n%10,full=user.last+' '+user.first+', '+user.cls;
+ if(!saved)$('.warn').textContent='Сохранение недоступно. Не закрывай страницу.';
+ if(n===60){
+ main.insertAdjacentHTML('beforeend',`<div class="paper finish"><div class="success">Тренажёр №1 успешно пройден!</div><h2 class="person"></h2><div class="score">60 из 60</div><p>Все задания решены верно</p>${[['Тем завершено','6 из 6'],['С первой попытки',60-p.wrong.filter(Boolean).length],['С подсказкой',p.help.filter(Boolean).length],['Дата',p.date]].map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('')}<div id="delivery"><p id="deliveryStatus" role="status" class="note"></p><form id="retryReport" autocomplete="off" hidden style="display:none"><button class="primary">Повторить отправку</button></form></div><button class="primary" id="print">Печать или сохранение в PDF</button><button id="leave">Другой ученик</button><button class="plain" id="clear">Удалить мои данные и начать заново</button></div>`);
+ $('.person').textContent=full;delivery(p);$('#print').onclick=()=>window.print();$('#leave').onclick=logout;$('#clear').onclick=()=>{if(confirm('Удалить результат и все ответы из этого браузера?')){try{localStorage.removeItem(id)}catch{}logout()}};return}
+ let t=b.tasks[m],count=n+Number(p.correct);
+ main.insertAdjacentHTML('beforeend',`<div class="frame"><div class="side"><div class="row"><b class="gold">Решено</b><b>${count} из 60</b></div><div class="track"><i style="width:${count*100/60}%"></i></div><div class="list">${blocks.map((x,i)=>'<div class="step '+(b===x?'now':count>=10*(i+1)?'done':'')+'">'+(count>=10*(i+1)?'✓ ':'')+'№'+x.no+' '+x.title+'</div>').join('')}</div></div><div class="paper"><div class="taskline"><strong>ВПР №${b.no}</strong><span>${p.started?'Задание '+(m+1)+' из 10':'Тема '+(1+Math.floor(n/10))+' из 6'}</span></div><div id="body"></div></div></div><div class="row"><span class="person note"></span><button class="plain" style="width:auto" id="leave">Сменить ученика</button></div>`);
+ $('.person').textContent=full;$('#leave').onclick=logout;
+ if(!p.started){
+ $('#body').innerHTML=`<h2>${b.title}</h2><p>${b.rule}</p><div class="example"><strong class="gold">Пример решения</strong><br>${b.ex}</div><b>Что будем отрабатывать</b><ol>${b.tasks.map(x=>'<li>'+x.type+'</li>').join('')}</ol>${b.no>=13?'<p class="note">Записывай решение в тетради. На сайте проверяется только ответ.</p>':''}<button class="primary">К заданиям →</button>`;
+ $('#body button').onclick=()=>{p.started=true;save();draw()};return}
+ $('#body').innerHTML=`<h2>${t.type}</h2><div class="question">${t.text}</div><div style="margin-top:14px">${t.art}</div><form autocomplete="off"><div class="${''}">${t.answers.map((a,i)=>'<label>'+(t.fields[i]||'Ответ')+'<div class="units"><input maxlength="50" required inputmode="'+(/^\d+$/.test(a)?'numeric':'text')+'" '+(p.correct?'readonly':'')+'><span>'+t.unit+'</span></div></label>').join('')}</div><div role="status" id="status"></div><button class="primary">${p.correct?(n===59?'Показать результат':m===9?'К следующей теме →':'Следующее задание →'):'Проверить ответ'}</button></form><div id="support"></div><details class="note"><summary>Правило и пример</summary><p>${b.rule}</p><div class="example">${b.ex}</div></details><div class="note">Основа задания — ${typeof t.src==="number"?"РЕШУ ВПР №"+t.src:t.src}</div>`;
+ startTime(p,n);
+ const inputs=Array.from(main.querySelectorAll('input'));
+ inputs.forEach((v,i)=>{v.value=p.inputs[i]||'';v.oninput=()=>{p.inputs[i]=v.value;save()}});
+ function feedback(){
+ if(p.correct){$('#status').innerHTML='<div class="success">Верно!</div><div class="example"><b>Разбор</b><br>'+t.why+'<br>Ответ <b>'+t.answers[0].toUpperCase()+'</b></div>';return}
+ if(!p.wrong[n])return;
+ $('#status').innerHTML='<div class="error">Пока не получилось. Проверь ответ и попробуй ещё раз.</div>';
+ $('#support').innerHTML=p.help[n]?'<div class="hint"><b class="gold">Подсказка</b><br>'+t.hint+'</div>':'<button type="button">Открыть подсказку</button>';
+ if(!p.help[n])$('#support button').onclick=()=>{p.help[n]=true;save();feedback();$('#support').scrollIntoView({block:'nearest'})}
+ }
+ feedback();
+ $('form').onsubmit=e=>{e.preventDefault();
+ if(p.correct){p.n++;p.correct=false;p.inputs=[];p.started=p.n%10!==0;if(p.n===60)p.date=new Date().toLocaleDateString('ru-RU');save();draw();return}
+ let values=inputs.map(x=>x.value.trim());if(values.some(x=>!x)){$('#status').textContent='Заполни все поля.';return}
+ 
+ if(values.every((v,i)=>match(v,t.answers[i]))){pauseTime();p.correct=true;save();draw();$('form button').scrollIntoView({block:'nearest'})}
+ else {p.misses??=[];p.misses[n]??=Array.from(values.join(", ")).slice(0,120).join("");p.wrong[n]=(p.wrong[n]||0)+1;save();feedback();$('#support').scrollIntoView({block:'nearest'})}
+ }
+}
+return draw
+})();
+
 function render(){
 let [,s,g,mode,n]=location.hash.replace(/%E2%80%93/gi,'–').split('/'),l=lessons.find(x=>x[0]===s);
 let root=document.documentElement.style,gs=l?Object.keys(data[s]):[],i=gs.indexOf(g),ai=s==='ai',j=ai?[2,4,6][i]:Number(g)-5;
 let accent=i>=0?colors[j]:l?l[2]:'#efa186';
 root.setProperty('--accent',accent);root.setProperty('--ink',inks[j]||'#27232a');
 document.querySelector('#favicon').href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 40"><g fill="'+accent+'">'+document.querySelector('.logo svg').innerHTML.replace(/fill="[^"]+"/g,'')+'</g></svg>');
-if(s==='train'&&g==='5'){vpr();return}if(s==='train'){training();return}if(!l){home();if(!s)main.insertAdjacentHTML('beforeend',trainerLink+'<a href="./teacher.html" style="display:block;text-align:center;padding:24px 12px;font-weight:600;text-decoration:underline;text-underline-offset:5px">Кабинет учителя</a>');return}
+if(s==='train'&&g==='7'){vpr7();return}if(s==='train'&&g==='5'){vpr();return}if(s==='train'){training();return}if(!l){home();if(!s)main.insertAdjacentHTML('beforeend',trainerLink+'<a href="./teacher.html" style="display:block;text-align:center;padding:24px 12px;font-weight:600;text-decoration:underline;text-underline-offset:5px">Кабинет учителя</a>');return}
 document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#/'+s)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 let url='#/'+s,base=url+'/'+g;
 let html=`<div class="crumb"><a href="#/">Главная</a> / ${i<0?'<strong>'+l[1]+'</strong>':'<a href="'+url+'">'+l[1]+'</a> / <strong>'+label(g)+'</strong>'}</div>`;
