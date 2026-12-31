@@ -293,6 +293,25 @@ let user=null,progress=null,id='',saved=true;
 function read(store,k){try{return JSON.parse(window[store].getItem(k))}catch{return null}}
 function write(store,k,v){try{window[store].setItem(k,JSON.stringify(v))}catch{saved=false}}
 function save(){write('localStorage',id,progress);if(!saved&&$('.warn'))$('.warn').textContent='Браузер не сохраняет прогресс. Не закрывай эту страницу.'}
+let ticking=null;
+function tick(){
+ if(!ticking)return;
+ let {p,n,start}=ticking,now=performance.now();
+ if(!document.hidden && progress===p && n===p.n && !p.correct){
+ p.elapsed[n]=(p.elapsed[n]||0)+Math.min(now-start,15000)
+ }
+ ticking.start=now
+}
+function pauseTime(){if(ticking){tick();if(progress===ticking.p)save();ticking=null}}
+function startTime(p,n){
+ if(document.hidden||p.correct||!p.started||n>=50||!main.querySelector('#body form'))return;
+ p.elapsed??=[];p.elapsed[n]??=0;ticking={p,n,start:performance.now()}
+}
+setInterval(()=>{if(ticking){tick();save()}},10000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseTime();else if(progress)startTime(progress,progress.n)});
+addEventListener('pagehide',pauseTime);
+addEventListener('pageshow',()=>{if(progress)startTime(progress,progress.n)});
+addEventListener('hashchange',pauseTime);
 function delivery(p){
  const msg=$('#deliveryStatus'),form=$('#retryReport');
  const student={...user}, storageKey=id;
@@ -303,10 +322,13 @@ function delivery(p){
  form.hidden=true;form.style.display='none';msg.textContent='Отправляем результат учителю…';
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
  try{
- const response=await fetch('https://functions.yandexcloud.net/d4ent31mt26o1sm06k1t',{
+ const core={first:student.first,last:student.last,cls:student.cls,attempt:p.attempt,n:50,firstTry:50-p.wrong.filter(Boolean).length,help:p.help.filter(Boolean).length};
+ const details=Array.from({length:50},(_,i)=>[Math.min(p.wrong[i]||0,99999),+!!p.help[i],p.elapsed?.[i]==null?-1:Math.min(604800,Math.round(p.elapsed[i]/1000)),p.misses?.[i]||'']);
+ const submit=payload=>fetch('https://functions.yandexcloud.net/d4ent31mt26o1sm06k1t',{
  method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,
- headers:{'Content-Type':'text/plain;charset=UTF-8'},
- body:JSON.stringify({first:student.first,last:student.last,cls:student.cls,attempt:p.attempt,n:50,firstTry:50-p.wrong.filter(Boolean).length,help:p.help.filter(Boolean).length})});
+ headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload)});
+ let response=await submit({...core,exercise:'ВПР-1',details});
+ if(response.status===400)response=await submit(core);
  const result=await response.json();
  if(response.ok&&result.ok===true){
  p.delivered=true;
@@ -328,13 +350,14 @@ function login(u){
  id=key+[u.cls,u.last,u.first].join('|').toLowerCase().replaceAll('ё','е');
  progress=read('localStorage',id)||{n:0,started:false,wrong:[],help:[],inputs:[],correct:false};
 }
-function logout(){write('sessionStorage',active,null);user=null;progress=null;draw()}
+function logout(){pauseTime();write('sessionStorage',active,null);user=null;progress=null;draw()}
 function norm(v){return v.toLowerCase().replace(/ё/g,'е').replace(/[«»"“”]/g,'').trim()}
 function match(v,a){
  let z=norm(v);if(/^\d+$/.test(a)){z=z.replace(/\s/g,'');return /^\d+$/.test(z)&&Number(z)===Number(a)}
  return a.split('/').includes(z)
 }
 function draw(){
+ pauseTime();
  main.className='vpr';document.documentElement.style.setProperty('--accent','#f5d894');document.title='ВПР по математике, 5 класс — OpenMath';
  document.querySelectorAll('nav a').forEach(a=>a.removeAttribute('aria-current'));
  main.innerHTML='<div class="crumb"><a href="#/">Главная</a> / <a href="#/train">Тренажёр</a> / <strong>5 класс</strong></div><div class="introbar math"><div><b>Каникулы с OpenMath</b><h1>ВПР по математике</h1>5 класс, тренажёр №1</div>'+figure(0)+'</div><div class="warn"></div>';
@@ -344,7 +367,7 @@ function draw(){
  main.insertAdjacentHTML('beforeend',`<div class="start-form"><div class="paper"><h2>Начнём тренировку</h2>В каждой теме сначала разберём пример, потом решим пять заданий. После ошибки можно открыть подсказку и попробовать снова.
  <form autocomplete="off"><div class="pairs"><label>Имя<input name="first" required maxlength="45" autocapitalize="words"></label><label>Фамилия<input name="last" required maxlength="50" autocapitalize="words"></label></div>
  <label>Класс<select name="cls" required><option value="">Выбери класс</option><option>5А</option><option>5Б</option></select></label><div role="alert" class="error"></div><button class="primary">Начать или продолжить →</button></form>
- <div class="note">Прогресс сохраняется в этом браузере. После завершения учителю автоматически отправятся имя, фамилия, класс и результат. В конце проверь, что появилось подтверждение отправки.</div></div></div>`);
+ <div class="note">Прогресс сохраняется в этом браузере. После завершения учитель увидит имя, фамилию, класс, результат, первые ошибки, подсказки и время на задания. В конце проверь, что появилось подтверждение отправки.</div></div></div>`);
  $('form').onsubmit=e=>{e.preventDefault();let u=Object.fromEntries(new FormData(e.target));for(let k of ['first','last']){u[k]=u[k].trim().replace(/\s+/g,' ');if(!/^[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z '’-]*$/u.test(u[k])){$('.error').textContent='Проверь имя и фамилию. Введи их буквами.';return}}login(u);draw()};return}
  let p=progress,n=p.n,b=blocks[Math.floor(n/5)],m=n%5,full=user.last+' '+user.first+', '+user.cls;
  if(!saved)$('.warn').textContent='Сохранение недоступно. Не закрывай страницу.';
@@ -358,6 +381,7 @@ function draw(){
  $('#body').innerHTML=`<h2>${b.title}</h2><p>${b.rule}</p><div class="example"><strong class="gold">Пример решения</strong><br>${b.ex}</div><b>Что будем отрабатывать</b><ol>${b.tasks.map(x=>'<li>'+x.type+'</li>').join('')}</ol>${b.no>=13?'<p class="note">Записывай решение в тетради. На сайте проверяется только ответ.</p>':''}<button class="primary">К заданиям →</button>`;
  $('#body button').onclick=()=>{p.started=true;save();draw()};return}
  $('#body').innerHTML=`<h2>${t.type}</h2><div class="question">${t.text}</div><div style="margin-top:14px">${t.art}</div><form autocomplete="off"><div class="${b.no===9||b.no===17||b.no===6?'pairs':''}">${t.answers.map((a,i)=>'<label>'+(t.fields[i]||'Ответ')+'<div class="units"><input maxlength="50" required inputmode="'+(/^\d+$/.test(a)?'numeric':'text')+'" '+(p.correct?'readonly':'')+'><span>'+t.unit+'</span></div></label>').join('')}</div><div role="status" id="status"></div><button class="primary">${p.correct?(n===49?'Показать результат':m===4?'К следующей теме →':'Следующее задание →'):'Проверить ответ'}</button></form><div id="support"></div>`;
+ startTime(p,n);
  const inputs=Array.from(main.querySelectorAll('input'));
  inputs.forEach((v,i)=>{v.value=p.inputs[i]||'';v.oninput=()=>{p.inputs[i]=v.value;save()}});
  function feedback(){
@@ -372,8 +396,8 @@ function draw(){
  if(p.correct){p.n++;p.correct=false;p.inputs=[];p.started=p.n%5!==0;if(p.n===50)p.date=new Date().toLocaleDateString('ru-RU');save();draw();return}
  let values=inputs.map(x=>x.value.trim());if(values.some(x=>!x)){$('#status').textContent='Заполни все поля.';return}
  if(n===49)values.sort((a,b)=>Number(a)-Number(b));
- if(values.every((v,i)=>match(v,t.answers[i]))){p.correct=true;save();draw();$('form button').scrollIntoView({block:'nearest'})}
- else {p.wrong[n]=(p.wrong[n]||0)+1;save();feedback();$('#support').scrollIntoView({block:'nearest'})}
+ if(values.every((v,i)=>match(v,t.answers[i]))){pauseTime();p.correct=true;save();draw();$('form button').scrollIntoView({block:'nearest'})}
+ else {p.misses??=[];p.misses[n]??=Array.from(values.join(", ")).slice(0,120).join("");p.wrong[n]=(p.wrong[n]||0)+1;save();feedback();$('#support').scrollIntoView({block:'nearest'})}
  }
 }
 return draw
