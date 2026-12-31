@@ -8,9 +8,9 @@ header{background:#1e302d;color:white}nav,main{width:min(1120px,93%);margin:auto
 <header><nav><a href="./">Open<span>Math</span></a><button hidden id="exit">Выйти</button></nav></header>
 <main><article id="gate"><small>OPENMATH &nbsp; / &nbsp; РЕЗУЛЬТАТЫ</small><h1>Кабинет учителя</h1>
 <form id="login"><label>Пароль<input required type="password" id="pwd" autocomplete="current-password"></label><button>Войти</button></form><output id="error"></output>
-<details id="setup"><summary>Первоначальная настройка</summary><p>Придумай отдельный пароль для OpenMath длиной от 15 символов. Можно использовать фразу с пробелами. Сохрани пароль в менеджере паролей.</p>
-<form id="choose"><label>Свой пароль<input type="password" id="custom" required maxlength="128" autocomplete="new-password"></label>
-<label>Повтори пароль<input type="password" id="confirmPwd" required maxlength="128" autocomplete="new-password"></label>
+<details id="setup"><summary>Первоначальная настройка</summary><p>Придумай отдельный пароль для OpenMath любой длины. Можно использовать фразу с пробелами. Сохрани пароль в менеджере паролей.</p>
+<form id="choose"><label>Свой пароль<input type="password" id="custom" required autocomplete="new-password"></label>
+<label>Повтори пароль<input type="password" id="confirmPwd" required autocomplete="new-password"></label>
 <button id="derive">Получить TEACHER_HASH</button><output id="problem"></output></form>
 <button id="gen" class="alt">Сгенерировать случайный пароль</button>
 <div hidden id="pair"><div hidden id="random"><label>Пароль для входа<input readonly type="password" id="pass"></label><button class="alt" data-copy="pass">Скопировать пароль</button></div>
@@ -55,8 +55,7 @@ async function setupPass(p,random){
 }
 $('choose').onsubmit=e=>{
  e.preventDefault();const p=$('custom').value,err=$('problem');
- if(p!==p.trim())return err.textContent='Убери пробелы в начале и конце.';
- if([...p].length<15)return err.textContent='Нужно не менее 15 символов.';
+ if(!p)return err.textContent='Введи пароль.';
  if(p!==$('confirmPwd').value)return err.textContent='Пароли не совпадают.';
  err.textContent='';setupPass(p,false)
 };
@@ -81,7 +80,7 @@ async function api(data){
  }finally{clearTimeout(t)}
 }
 $('login').onsubmit=async e=>{
- e.preventDefault();let p=$('pwd').value.trim(),v=++ver;$('error').textContent='';$('login').querySelector('button').disabled=true;
+ e.preventDefault();let p=$('pwd').value,v=++ver;$('error').textContent='';$('login').querySelector('button').disabled=true;
  try{p=await credential(p);if(v!==ver)return;await api({action:'login',password:p});if(v!==ver)return;logout();secret=p;timer=setTimeout(logout,900000);$('gate').hidden=true;$('desk').hidden=$('exit').hidden=false;loadGroup(group)}
  catch(err){if(v===ver)$('error').textContent=err.message}
  finally{$('login').querySelector('button').disabled=false}
