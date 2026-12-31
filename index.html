@@ -1738,9 +1738,9 @@ const oge9=(()=>{const blocks=[
    },
    {
     "src": "11.5",
-    "text": "Для каждой параболы y = ax² + bx + c выбери знаки коэффициентов.",
-    "ans": "231",
-    "why": "Знак a задаёт направление ветвей, c — ординату пересечения с вертикальной осью.",
+    "text": "Для каждой параболы y = ax² + bx + c определи знаки коэффициентов a и c.",
+    "ans": "312",
+    "why": "А — ветви вверх, c = −2, вариант 3. Б — ветви вверх, c = 1, вариант 1. В — ветви вниз, c = 2, вариант 2. Получаем 312.",
     "art": "",
     "opts": [
      "a > 0, c > 0",
@@ -1872,7 +1872,7 @@ const oge9=(()=>{const blocks=[
     "text": "В треугольнике ABC медиана BM равна 11, AC = 12. Найди AM.",
     "ans": "6",
     "why": "M делит AC пополам.",
-    "art": "<svg class=\"geo\" viewBox=\"0 0 300 180\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"30,145 135,25 270,145\"/><path d=\"M135 25L150 145\"/><text x=\"30\" y=\"165\">A</text><text x=\"135\" y=\"17\">B</text><text x=\"270\" y=\"165\">C</text><text x=\"150\" y=\"165\">M</text></svg>",
+    "art": "<svg class=\"geo\" viewBox=\"0 0 300 180\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"84,145 150,24 216,145\"/><path d=\"M150 24L150 145\"/><text x=\"84\" y=\"165\">A</text><text x=\"150\" y=\"12\">B</text><text x=\"216\" y=\"165\">C</text><text x=\"150\" y=\"165\">M</text></svg>",
     "opts": null,
     "unit": "",
     "kind": "num"
@@ -1915,7 +1915,7 @@ const oge9=(()=>{const blocks=[
    },
    {
     "src": "16.17",
-    "text": "Вершины ABCD лежат на окружности. Углы ABD и CAD равны 25° и 41° соответственно. Найди ∠ABC.",
+    "text": "Точки A, B, C и D расположены на окружности в указанном порядке. Углы ABD и CAD равны 25° и 41° соответственно. Найди ∠ABC.",
     "ans": "66",
     "why": "∠CBD = ∠CAD по общей дуге CD. Получаем 25° + 41°.",
     "art": "<svg class=\"geo\" viewBox=\"0 0 300 225\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"150\" cy=\"110\" r=\"83\"/><path d=\"M67.32 102.77L197.61 42.01\"/><path d=\"M197.61 42.01L199.95 176.29\"/><path d=\"M199.95 176.29L91.31 168.69\"/><path d=\"M91.31 168.69L67.32 102.77\"/><path d=\"M197.61 42.01L91.31 168.69\"/><path d=\"M67.32 102.77L199.95 176.29\"/><circle fill=\"#acd1e4\" cx=\"67.32\" cy=\"102.77\" r=\"3\"/><text x=\"50.38\" y=\"101.28\">A</text><circle fill=\"#acd1e4\" cx=\"197.61\" cy=\"42.01\" r=\"3\"/><text x=\"207.36\" y=\"28.08\">B</text><circle fill=\"#acd1e4\" cx=\"199.95\" cy=\"176.29\" r=\"3\"/><text x=\"210.18\" y=\"189.86\">C</text><circle fill=\"#acd1e4\" cx=\"91.31\" cy=\"168.69\" r=\"3\"/><text x=\"79.29\" y=\"180.71\">D</text><circle fill=\"#acd1e4\" cx=\"150\" cy=\"110\" r=\"3\"/><text x=\"159\" y=\"126\">O</text></svg>",
@@ -2149,8 +2149,8 @@ const oge9=(()=>{const blocks=[
    {
     "src": "22.9",
     "text": "<div class=\"math9\">y = |x|(x − 1) − 2x</div>Найди все m, при которых прямая y = m пересекает график ровно в двух точках.",
-    "ans": "А; -2,25; 2,25",
-    "why": "Справа y = x² − 3x, слева y = −x² − 3x. Уровни вершин −2,25 и 2,25 дают по два пересечения.",
+    "ans": "А; -2,25; 0,25",
+    "why": "При x ≥ 0 получаем y = x² − 3x = (x − 1,5)² − 2,25. При x < 0 получаем y = −x(x − 1) − 2x = −(x + 0,5)² + 0,25. На высотах −2,25 и 0,25 прямая касается одной ветви и пересекает другую один раз. Между этими уровнями три общие точки, за их пределами одна.",
     "art": "",
     "opts": null,
     "unit": "",
@@ -2235,7 +2235,17 @@ function draw(){
  <label>Класс<select name="cls" required><option value="">Выбери класс</option><option>9А</option></select></label><div role="alert" class="error"></div><button class="primary">Начать или продолжить →</button></form>
  <div class="note">Прогресс сохраняется в этом браузере. После завершения учитель увидит имя, фамилию, класс, результат, первые ошибки и время на задания. В конце проверь, что появилось подтверждение отправки.</div></div></div>`);
  $('form').onsubmit=e=>{e.preventDefault();let u=Object.fromEntries(new FormData(e.target));for(let k of ['first','last']){u[k]=u[k].trim().replace(/\s+/g,' ');if(!/^[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z '’-]*$/u.test(u[k])){$('.error').textContent='Проверь имя и фамилию. Введи их буквами.';return}}login(u);draw()};return}
- let p=progress,n=p.n,b=blocks[Math.floor(n/3)],m=n%3,full=user.last+' '+user.first+', '+user.cls;
+ let p=progress;
+ if(!p.keyRevision){
+ if(!p.delivered&&p.n<48){
+ for(const [i,answer] of [[16,'312'],[47,'А; -2,25; 0,25']]){
+ if(p.misses?.[i]===answer){p.wrong[i]=0;p.misses[i]=''}
+ if(p.n===i&&p.correct){p.correct=false;p.inputs=[];p.sel=''}
+ }
+ }
+ p.keyRevision=1;save()
+ }
+ let n=p.n,b=blocks[Math.floor(n/3)],m=n%3,full=user.last+' '+user.first+', '+user.cls;
  if(!saved)$('.warn').textContent='Сохранение недоступно. Не закрывай страницу.';
  if(n===48){
  main.insertAdjacentHTML('beforeend',`<div class="paper finish"><div class="success">Тренажёр №1 успешно пройден!</div><h2 class="person"></h2><div class="score">48 из 48</div><p>Все задания решены верно</p>${[['Тем завершено','16 из 16'],['С первой попытки',48-p.wrong.filter(Boolean).length],['Дата',p.date]].map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('')}<div id="delivery"><p id="deliveryStatus" role="status" class="note"></p><form id="retryReport" autocomplete="off" hidden style="display:none"><button class="primary">Повторить отправку</button></form></div><button class="primary" id="print">Печать или сохранение в PDF</button><button id="leave">Другой ученик</button><button class="plain" id="clear">Удалить мои данные и начать заново</button></div>`);
@@ -2260,7 +2270,7 @@ function draw(){
  g+='<path d="M'+X(a)+' 0v320 M0 '+Y(a)+'h320" stroke="'+(a?'#303b47':'#b0c1d1')+'" stroke-width="'+(a?1:2)+'"/>';
  if(big&&a&&Number.isInteger(a)){
  if(X(a)>11&&X(a)<305)g+='<text x="'+X(a)+'" y="'+(Y(0)+17)+'">'+a+'</text>';
- if(Y(a)>20&&Y(a)<310&&a!==0&&(m!==1||a%2===0))g+='<text x="'+(X(0)-15)+'" y="'+(Y(a)+5)+'">'+a+'</text>';
+ if(Y(a)>20&&Y(a)<310&&a!==0&&(!isGraph||m!==1||a%2===0))g+='<text x="'+(X(0)-15)+'" y="'+(Y(a)+5)+'">'+a+'</text>';
  }}
  g+='<text x="'+(X(0)-10)+'" y="'+(Y(0)+17)+'">0</text><text x="309" y="'+(Y(0)-9)+'">x</text><text x="'+(X(0)+10)+'" y="16">y</text>';
  let d='',pen='M';
@@ -2271,7 +2281,7 @@ function draw(){
  }
  g+='<path d="'+d+'" stroke="#98d8f6" stroke-width="'+(big?3:6)+'" fill="none"/>';
  if(isGraph&&m===1)g+='<circle cx="'+X(-3)+'" cy="'+Y(fn(-3))+'" r="'+(big?5:9)+'" stroke="#98d8f6" stroke-width="3" fill="#161c23"/>';
- if(big)g+='<path id="level" d="M0 0H320" stroke="#ffbf70" stroke-width="2" stroke-dasharray="6 3"/>';
+ 
  return '<svg viewBox="0 0 320 320" role="img" aria-label="График '+abc[i]+'" text-anchor="middle" fill="#dae4ea" font-size="'+(big?13:23)+'">'+g+'</svg>'
  }
  const cards=()=>'<div class="graphs">'+[0,1,2].map(i=>'<div'+(isGraph?' data-curve="'+i+'"':'')+'>'+abc[i]+graph(i)+'</div>').join('')+'</div>';
@@ -2281,9 +2291,10 @@ function draw(){
  };
  const pick=(a,kind='radio')=>a.map((v,i)=>'<label class="pick"><input name="choice" type="'+kind+'" value="'+(i+1)+'"><b>'+(isGraph?abc[i]:i+1)+'</b> '+v+'</label>').join('');
  const fields=(labels,c=3)=>'<div class="fields" style="--cols:'+c+'">'+labels.map(val).join('')+'</div>';
+ const zoom=()=>'<details class="zoom9"><summary>Увеличить графики</summary>'+[0,1,2].map(i=>'<div class="lens"><b>'+abc[i]+'</b>'+graph(i,true)+'</div>').join('')+'</details>';
  let html=t.art;
- if(match)html+=cards()+t.opts.map((v,i)=>'<div>'+(i+1)+') '+v+'</div>').join('')+'<div class="fields" style="grid-template-columns:repeat(3,1fr)">'+[...abc].map(val).join('')+'</div>';
- else if(isGraph)html+='<section class="board"></section><p>Выбери график, который соответствует формуле, и запиши ответ.</p>'+cards()+'<div class="graphs">'+pick(['','',''])+'</div>'+(m===2?fields(['m₁','m₂'],2):val(m?'Значение m':'Максимум точек',0));
+ if(match)html+=cards()+zoom()+t.opts.map((v,i)=>'<div>'+(i+1)+') '+v+'</div>').join('')+'<div class="fields" style="grid-template-columns:repeat(3,1fr)">'+[...abc].map(val).join('')+'</div>';
+ else if(isGraph)html+='<section class="board"></section><p>Выбери график, который соответствует формуле, и запиши ответ.</p>'+cards()+zoom()+'<div class="graphs">'+pick(['','',''])+'</div>'+(m===2?fields(['m₁','m₂'],2):val(m?'Значение m':'Максимум точек',0));
  else if(clicked)html+=pick(t.opts,t.kind==='multi'?'checkbox':'radio')+val('Ответ',0);
  else if(t.kind==='roots')html+=fields(['x₁','x₂','x₃']);
  else if(t.kind==='pairs')html+=fields(['x₁','y₁','x₂','y₂'],2);
@@ -2292,7 +2303,7 @@ function draw(){
  $('.person').textContent=full;$('#leave').onclick=logout;
  const all=s=>Array.from(main.querySelectorAll(s)),inputs=all('.val,select'),choices=all('[name=choice]');
  let selected=()=>choices.filter(x=>x.checked).map(x=>x.value).join('');
- function remember(){p.inputs=inputs.map(x=>x.value);p.sel=selected();save()}
+ function remember(){if(!p.correct)$('#status').replaceChildren();p.inputs=inputs.map(x=>x.value);p.sel=selected();save()}
  function bindCells(v,i){
  const wrap=v.parentElement,items=Array.from(wrap.querySelectorAll('i'));
  function sync(){
@@ -2302,7 +2313,7 @@ function draw(){
  v.value=(p.inputs[i]||'').slice(0,items.length);v.disabled=p.correct;
  v.oninput=(event)=>{let start=v.selectionStart,clean=s=>s.replace(/[^0-9+−.,-]/g,'').slice(0,items.length),at=clean(v.value.slice(0,start)).length;v.value=clean(v.value);v.setSelectionRange(at,at);sync();
  if(clicked)choices.forEach(a=>a.checked=v.value.includes(a.value));
- if(match&&event&&at&&inputs[i+1])inputs[i+1].focus();
+ if(match&&event&&at&&inputs[i+1]){inputs[i+1].focus();inputs[i+1].select()}
  remember()};
  v.onfocus=v.onselect=v.onkeyup=sync;
  v.onpointerdown=e=>{if(p.correct)return;e.preventDefault();v.focus();const at=Math.min(v.value.length,Math.floor((e.clientX-wrap.getBoundingClientRect().left)/wrap.offsetWidth*items.length));v.setSelectionRange(at,at+1);sync()};
