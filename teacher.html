@@ -1,21 +1,33 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://functions.yandexcloud.net; form-action 'none'; base-uri 'none'">
-<title>Кабинет учителя · OpenMath</title>
+<title>Кабинет учителя | OpenMath</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:#203730;font:16px/1.5 system-ui,sans-serif}
 header{background:#1e302d;color:white}nav,main{width:min(1120px,93%);margin:auto}nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:74px;justify-content:space-between}a{color:inherit}nav a{text-decoration:none;font-size:23px;font-weight:800}nav span{color:#ffbd95}main{padding:30px 0}article,details,.box{background:white;border:1px solid #dde4de;border-radius:20px;padding:clamp(16px,3vw,30px);margin-bottom:18px}article{max-width:490px;margin:6vh auto}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;letter-spacing:-.03em;margin:8px 0 22px}p,small{color:#50635d}small{font-size:14px}button,input,select{font:inherit;border:1px solid #bed1c8;border-radius:11px;background:white;padding:11px;color:inherit;max-width:100%;min-width:0}button,summary{font-weight:650;cursor:pointer}button{background:#216151;color:white;border:0;padding:12px 18px}button:hover{filter:brightness(.91)}button:disabled{opacity:.55}button.alt{background:#e5efeb;color:#174e41}article input,article button{width:100%;margin:7px 0 13px}article details{padding:13px;margin:12px 0}article label{font-weight:600}.line>*{flex:auto}details input{width:80px}#groups{margin-bottom:17px}#groups button[aria-pressed=false]{background:white;color:#36564b;border:1px solid #d6e0d9}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #e6ebe7}th{font-size:14px;color:#47675d}td b{display:inline-block;text-align:center;padding:3px 12px;border-radius:10px}.g5{background:#d6f1df}.g4{background:#fff0af}.g3{background:#ffdfbe}.g2{background:#ffd8d4}#stats{font-weight:600}output{display:block;color:#9c381e;overflow-wrap:anywhere}#q{width:170px}#notice{color:#854011}
 @media(max-width:680px){#groups{gap:5px}#groups button{padding:10px 4px}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #d2e0db;padding:14px 0}td{border:0;padding:3px;font-size:15px;white-space:normal;overflow-wrap:anywhere}td:first-child,td:nth-child(2){grid-column:span 3}td:first-child{font-weight:bold;font-size:17px}td:nth-child(2){font-size:14px;color:#536861}td:nth-child(3){grid-column:span 2}td:nth-child(n+3):before{content:attr(data-label);display:block;font-size:12px;color:#536861}td:last-child{grid-column:span 2}table,tbody{display:block}}
-</style>
-<header><nav><a href="./">Open<span>Math</span></a><button hidden id="exit">Выйти</button></nav></header>
-<main><article id="gate"><small>OPENMATH &nbsp; / &nbsp; РЕЗУЛЬТАТЫ</small><h1>Кабинет учителя</h1>
-<form id="login" autocomplete="on"><input type="text" name="username" autocomplete="username" value="teacher" hidden><label>Пароль<input required type="password" id="pwd" name="password" autocomplete="current-password"></label><button>Войти</button></form><output id="error"></output>
-</article>
-<section hidden id="desk"><small>КАБИНЕТ УЧИТЕЛЯ</small><h1>Результаты тренировок</h1><div id="groups" class="line"></div>
-<div class="box"><strong id="title"></strong><p id="info"></p>
-<div class="line"><input id="q" type="search" aria-label="Поиск ученика" placeholder="Поиск по имени"><select id="sort" aria-label="Сортировка"><option>Сначала новые</option><option>По фамилии</option><option>Сначала высокие баллы</option><option>Сначала низкие баллы</option></select><button class="alt" id="refresh">Обновить</button><button id="excel" disabled>Скачать Excel</button></div>
-<p id="stats" role="status"></p><output id="notice"></output><div class="scroll"><table hidden id="table"><thead><tr></tr></thead><tbody></tbody></table></div></div>
-<details><summary>Границы оценок</summary><p>Минимальный процент верных ответов с первой попытки. Ниже границы тройки ставится 2. Настройки сохраняются в этом браузере для всех классов.</p>
+[hidden]{display:none!important}.keep{display:flex;align-items:center;gap:10px;font-size:15px}.keep input{width:20px;height:20px;margin:0;accent-color:#216151}
+body{background:#f2f5ef}nav,main{max-width:1060px}#summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 24px}.metric{background:#fff;border:1px solid #dae5dc;padding:17px;border-radius:16px}.metric:first-child{background:#204f43;color:white}.metric strong{display:block;font-size:27px}.metric span{font-size:14px}
+#tabs{margin-bottom:12px;gap:6px}#tabs button{padding:10px 12px;font-size:15px}#tabs [aria-pressed=false]{background:transparent;color:#36564b}button[aria-pressed=true]{background:#194f42}
+#view details{margin:12px 0;padding:16px;border-radius:15px}#view summary{list-style:none}summary::-webkit-details-marker{display:none}#view summary strong{font-size:18px;overflow-wrap:anywhere}#view summary small{font-weight:400;display:block;margin:4px 0 10px}.score{display:flex;flex-wrap:wrap;gap:12px}.score div{flex:auto;font-weight:600}.score span{display:block;font-size:13px;font-weight:400;color:#536861}.score b{padding:1px 9px;border-radius:7px}.more{display:block;font-size:14px;color:#216151;margin-top:12px}details[open] .more{display:none}.topic,.task{margin:12px 0;padding:12px 0;border-top:1px solid #dfe6e2;overflow-wrap:anywhere}.task p{margin:4px 0}.bad{color:#994122}.strip{height:8px;background:#e9ede8;border-radius:8px;margin:9px 0}.strip i{height:100%;display:block;background:#40957c;border-radius:8px}
+textarea{width:100%;font:inherit;border:1px solid #bed1c8;border-radius:12px;padding:12px;resize:vertical}#notice{margin:12px 0}#limits input{width:85px}.danger{color:#92381f;background:#f9ebe4}.bar select{width:210px}#view h2{font-size:20px}.bar{gap:7px}#filters>*{max-width:100%}#view details[open] summary{margin-bottom:17px}#config summary:after{content:" ＋"}#config[open] summary:after{content:" −"}
+@media(max-width:680px){#summary{grid-template-columns:1fr 1fr}.metric{padding:12px}.metric strong{font-size:23px}#tabs{display:grid;grid-template-columns:1fr 1fr}#tabs button{padding:10px 4px}#view details{padding:12px}.score{display:grid;grid-template-columns:1fr 1fr}.bar select{width:160px;font-size:15px}.bar button{padding:11px 8px}main{padding-top:18px}.box{padding:12px}#filters input{width:100%}}
+</style><header><nav><a href="./">Open<span>Math</span></a><button hidden id="exit">Выйти</button></nav></header>
+<main><article id="gate"><small>OPENMATH</small><h1>Кабинет учителя</h1>
+<form id="login" autocomplete="on"><input type="text" name="username" autocomplete="username" value="teacher" hidden><label>Пароль<input required type="password" id="pwd" name="password" autocomplete="current-password"></label>
+<label class="keep"><input type="checkbox" id="remember">Запомнить вход на 7 дней</label>
+<p>Выбирай только на личном устройстве</p>
+<button>Войти</button></form><output id="error"></output></article>
+<section hidden id="desk"><small>КАБИНЕТ УЧИТЕЛЯ</small><h1>Результаты тренировок</h1>
+<div id="groups" class="line"></div>
+<div class="line bar"><select id="work" aria-label="Тренажёр"></select><button class="alt" id="refresh">Обновить</button></div>
+<p id="info"></p><output id="notice"></output>
+<div id="summary"></div>
+<div id="tabs" class="line"></div>
+<div class="box">
+<div class="line" id="filters"><input id="q" type="search" aria-label="Поиск ученика" placeholder="Поиск по имени"><select id="sort" aria-label="Сортировка"><option>Сначала новые</option><option>По фамилии</option><option>Сначала высокие баллы</option><option>Сначала низкие баллы</option><option>Дольше всего</option></select><button id="excel" disabled>Скачать Excel</button></div>
+<p id="stats" role="status"></p><div id="view"></div></div>
+<details id="config"><summary>Границы оценок</summary><p>Минимальный процент верных ответов с первой попытки / Ниже границы тройки ставится 2 / Настройки сохраняются в этом браузере для всех классов</p>
 <form id="limits" class="line"><label>5 от <input type="number" required min="3" max="100" value="90"> %</label><label>4 от <input type="number" required min="2" max="99" value="70"> %</label><label>3 от <input type="number" required min="1" max="98" value="50"> %</label><button>Применить</button></form><output id="saved"></output></details>
-<small>Имена вводят сами ученики. Каждая завершённая попытка отображается отдельно. Не оставляй кабинет открытым на общем компьютере. Сеанс завершится через 15 минут.</small></section></main>
+<p><small>Имена вводят сами ученики — каждая попытка учитывается отдельно</small></p><small id="session"></small></section></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''),enc=new TextEncoder();
@@ -29,13 +41,7 @@ let secret='',group='5А',rows=[],shown=[],ver=0,timer,busy=false,limits=[90,70,
 const valid=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isInteger)&&a[0]<=100&&a[0]>a[1]&&a[1]>a[2]&&a[2]>0;
 try{let l=JSON.parse(localStorage.getItem('om.limits'));if(valid(l))limits=l}catch{}
 const inputs=[...$('limits').querySelectorAll('input')];inputs.forEach((v,i)=>v.value=limits[i]);
-$('limits').onsubmit=e=>{e.preventDefault();const a=inputs.map(i=>+i.value);if(!valid(a))return $('saved').textContent='Границы должны убывать от 5 к 3.';limits=a;render();try{localStorage.setItem('om.limits',JSON.stringify(a));$('saved').textContent='Сохранено'}catch{$('saved').textContent='Применено на время сеанса'}};
-const heads=['Ученик','Получено (МСК)','С первой попытки','С подсказкой','Процент','Оценка'];
-for(let h of heads){let t=document.createElement('th');t.textContent=h;document.querySelector('thead tr').append(t)}
-function logout(){
- clearTimeout(timer);ver++;control?.abort();secret='';rows=[];shown=[];$('q').value=$('pwd').value='';$('desk').hidden=$('exit').hidden=true;$('gate').hidden=false;$('error').textContent='';$('stats').textContent='';document.querySelector('tbody').replaceChildren();$('login').querySelector('button').disabled=false
-}
-$('exit').onclick=logout;window.addEventListener('pagehide',logout);
+$('limits').onsubmit=e=>{e.preventDefault();const a=inputs.map(i=>+i.value);if(!valid(a))return $('saved').textContent='Границы должны убывать от 5 к 3';limits=a;render();try{localStorage.setItem('om.limits',JSON.stringify(a));$('saved').textContent='Сохранено'}catch{$('saved').textContent='Применено на время сеанса'}};
 async function api(data){
  control=new AbortController();let c=control,t=setTimeout(()=>c.abort(),35000);
  try{
@@ -43,36 +49,185 @@ async function api(data){
  const j=await r.json();if(!r.ok||!j.ok)throw Error(j.message||'Проверь версию функции и права доступа.');return j
  }finally{clearTimeout(t)}
 }
+let registry={},total=50,catalog=[],flat=[],device=null,meta={},etag='',modern=false,tab=0,work='ВПР-1',expired=0,exportRows=[],saving=false,failed=false;
+const tabs=['Работы','По темам','Список класса','Корзина'],groups=['5А','5Б','7А','7Б','7В','9А'];
+function el(parent,tag,txt,cls){
+ const x=document.createElement(tag);if(txt!=null)x.textContent=txt;if(cls)x.className=cls;parent.append(x);return x
+}
+const button=(parent,txt,run,cls)=>{let b=el(parent,'button',txt,cls);b.onclick=run;return b};
+function storage(mode,value){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('openmath.teacher',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('session');req.onerror=()=>reject(req.error);
+  req.onsuccess=()=>{const db=req.result,tx=db.transaction('session',mode==='read'?'readonly':'readwrite'),s=tx.objectStore('session');
+  let op=mode==='read'?s.get('key'):mode==='save'?s.put(value,'key'):s.delete('key');
+  tx.oncomplete=()=>{db.close();resolve(op.result)};tx.onabort=()=>{db.close();reject(tx.error)}}
+ })
+}
+async function signed(d,data){
+ const message=JSON.stringify({...data,at:Math.floor(Date.now()/1000),nonce:crypto.randomUUID()});
+ return {action:'device',device:d.device,message,sig:hex(await crypto.subtle.sign('HMAC',d.key,enc.encode(message)))}
+}
+async function query(data){
+ const v=ver;
+ const payload=device?await signed(device,data):{...data,password:secret};
+ if(v!==ver)throw Error('Запрос отменён');
+ return api(payload)
+}
+function clearScreen(){
+ clearTimeout(timer);ver++;control?.abort();secret='';device=null;rows=[];shown=[];meta={};registry={};catalog=[];flat=[];exportRows=[];etag='';busy=false;
+ for(let id of ['view','summary','stats','notice','error'])$(id).replaceChildren();
+ $('q').value=$('pwd').value='';$('gate').hidden=false;$('exit').hidden=$('desk').hidden=true;$('login').querySelector('button').disabled=false
+}
+async function logout(){
+ let d=device;clearScreen();$('remember').checked=false;
+ try{await storage('clear')}catch{}
+ if(d)try{await fetch('https://functions.yandexcloud.net/d4ent31mt26o1sm06k1t',{method:'POST',credentials:'omit',body:JSON.stringify(await signed(d,{action:'forget'}))})}catch{}
+}
+$('exit').onclick=logout;
+addEventListener('pagehide',clearScreen);
+addEventListener('pageshow',e=>{if(e.persisted)resume()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('desk').hidden&&Date.now()>=expired)logout()});
+function enter(j){
+ modern=j.v===2;expired=device?device.until*1000:Date.now()+900000;timer=setTimeout(logout,Math.max(1,expired-Date.now()));
+ $('pwd').value='';$('gate').hidden=true;$('desk').hidden=$('exit').hidden=false;
+ $('session').textContent=device?'Вход сохранён до '+new Date(expired).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+' — «Выйти» отключит его на этом устройстве':'Сеанс на 15 минут';
+ tab=0;loadGroup(group)
+}
+async function resume(){
+ let v=++ver;
+ try{let d=await storage('read');if(!d||v!==ver)return;if(d.until*1000<=Date.now()){await storage('clear');return}
+ $('error').textContent='Проверяю сохранённый вход';let data=await signed(d,{action:'login'});if(v!==ver)return;
+ let j=await api(data);if(v!==ver)return;device=d;enter(j)
+ }catch{if(v===ver)$('error').textContent='Введи пароль для входа'}
+}
 $('login').onsubmit=async e=>{
- e.preventDefault();let p=$('pwd').value,v=++ver;$('error').textContent='';$('login').querySelector('button').disabled=true;
- try{p=await credential(p);if(v!==ver)return;await api({action:'login',password:p});if(v!==ver)return;logout();secret=p;timer=setTimeout(logout,900000);$('gate').hidden=true;$('desk').hidden=$('exit').hidden=false;loadGroup(group)}
- catch(err){if(v===ver)$('error').textContent=err.message}
+ e.preventDefault();let p=$('pwd').value,v=++ver,keep=$('remember').checked;$('error').textContent='';$('login').querySelector('button').disabled=true;
+ try{p=await credential(p);if(v!==ver)return;
+ const j=await api({action:'login',password:p,remember:keep});if(v!==ver)return;
+ secret=p;device=null;
+ try{await storage('clear');if(keep&&j.key){
+ const key=await crypto.subtle.importKey('raw',new Uint8Array(j.key.match(/../g).map(x=>parseInt(x,16))),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ const d={device:j.device,until:j.until,key};if(v!==ver)return;await storage('save',d);device=d;secret=''
+ }}catch{}
+ if(v===ver){enter(j);if(keep&&!device)$('session').textContent='Запомнить вход не удалось — сеанс на 15 минут'}
+ }catch(err){if(v===ver)$('error').textContent=err.message}
  finally{$('login').querySelector('button').disabled=false}
 };
-for(let g of ['5А','5Б','7А','7Б','7В','9А']){let b=document.createElement('button');b.textContent=g;b.onclick=()=>loadGroup(g);$('groups').append(b)}
+for(let g of groups)button($('groups'),g,()=>{if(!saving){tab=0;work='ВПР-1';loadGroup(g)}});
+tabs.forEach((name,i)=>button($('tabs'),name,()=>{tab=i;$('q').value='';render()}));
+const kind=r=>r[4]?.split('_')[0]||'ВПР-1';
+function updateWorks(){
+ let set=new Set([...Object.keys(registry),...rows.map(kind)]);if(!set.size&&group.startsWith('5'))set.add('ВПР-1');if(!set.has(work))work=[...set][0]||'';$('work').replaceChildren();
+ if(!set.size)$('work').add(new Option('Нет тренажёров',''));$('work').disabled=set.size<2;
+ for(let id of set)$('work').add(new Option(registry[id]?.label||id.replace('ВПР-','ВПР №'),id,false,id===work))
+}
+$('work').onchange=()=>{work=$('work').value;render()};
+$('refresh').onclick=()=>{if(!saving)loadGroup(group)};$('q').oninput=$('sort').onchange=render;
 async function loadGroup(g){
- const v=++ver;control?.abort();group=g;rows=[];busy=true;$('q').value='';$('notice').textContent='';$('title').textContent=g+' · Математика · ВПР №1';
- $('info').textContent=g.startsWith('5')?'Время указано по Москве. Процент рассчитан по первой попытке.':'Для этого класса отправка из тренажёра ещё не подключена.';
+ const v=++ver;control?.abort();group=g;registry={};rows=[];meta={};etag='';busy=true;failed=false;$('q').value='';$('notice').textContent='';updateWorks();
+ $('info').textContent=g.startsWith('5')?'Математика / Время по Москве / Процент с первой попытки':'Список класса доступен — отправка работ пока не подключена';
  for(let b of $('groups').children)b.setAttribute('aria-pressed',String(b.textContent===g));
  render();let cursor='',skip=0;
- try{do{let j=await api({action:'results',password:secret,cls:g,cursor});if(v!==ver)return;
- if(!Array.isArray(j.rows)||cursor&&cursor===j.cursor)throw Error('Проверь версию функции.');
+ try{do{let j=await query({action:'results',cls:g,cursor});if(v!==ver)return;
+ if(!Array.isArray(j.rows)||cursor&&cursor===j.cursor)throw Error('Проверь версию функции');
+ if(!cursor){modern=j.v===2;registry=j.catalog||{};meta=j.state||{};etag=j.etag||''}
  rows.push(...j.rows);skip+=j.skipped;cursor=j.cursor;render()
  }while(cursor);
  if(skip)$('notice').textContent='Пропущено отчётов другого формата — '+skip;
- }catch(e){if(v!==ver)return;rows=[];$('notice').textContent=e.message}
- busy=false;render()
+ if(!modern)$('notice').textContent='Доступны сводные результаты — для сохранения входа, списков и корзины обнови функцию в Яндекс Облаке'
+ }catch(e){if(v!==ver)return;failed=true;rows=[];$('notice').textContent=e.message}
+ busy=false;updateWorks();render()
 }
-$('refresh').onclick=()=>loadGroup(group);$('q').oninput=$('sort').onchange=render;
+async function change(data){
+ if(saving||!modern)return;let v=ver;saving=true;$('notice').textContent='Сохраняю…';
+ try{let j=await query({action:'state',cls:group,etag,...data});if(v!==ver)return;
+ meta=j.state;etag=j.etag;$('notice').textContent='Сохранено';render()
+ }catch(e){if(v===ver){$('notice').textContent=e.message;alert(e.message)}}finally{saving=false}
+}
+const norm=x=>x.toLowerCase().replaceAll('ё','е').trim().replace(/\s+/g,' '),pct=x=>Math.round(x*100)+'%',grade=a=>2+limits.filter(l=>percent(a)>=l).length;
+const dateText=d=>new Date(d).toLocaleString('ru-RU',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const duration=x=>x==null||x<0?'—':Math.floor(x/60)+' мин '+x%60+' с';
+const seconds=r=>r[5]?.length===total&&r[5].every(t=>t[2]>=0)?r[5].reduce((s,t)=>s+t[2],0):null;
+const errorList=r=>r[5]?.flatMap((t,i)=>t[0]?[i+1]:[])?.join(', ')|| (r[5]?'Нет':'—');
+
+const lesson=i=>flat[i][0],task=i=>flat[i][1],percent=a=>Math.round(a*100/total);
 function render(){
- let q=$('q').value.trim().toLowerCase(),body=document.querySelector('tbody');body.replaceChildren();
- let data=rows.filter(r=>r[0].toLowerCase().includes(q)).sort([(a,b)=>b[1].localeCompare(a[1]),(a,b)=>a[0].localeCompare(b[0],'ru'),(a,b)=>b[2]-a[2],(a,b)=>a[2]-b[2]][$('sort').selectedIndex]);
- shown=data.map(([n,d,a,h])=>[n,d.slice(0,10).split('-').reverse().join('.')+' '+d.slice(11),a,h,a*2,2+limits.filter(l=>a*2>=l).length]);
- $('table').hidden=$('excel').disabled=busy||!shown.length;
- $('stats').textContent=busy?'Загружаю… '+rows.length:shown.length?'Попыток — '+shown.length+' · Средний результат — '+Math.round(shown.reduce((a,r)=>a+r[4],0)/shown.length)+'%':$('notice').textContent?'':q?'Совпадений нет':'Завершённых работ пока нет';
- if(busy)return;
- for(let r of shown){let tr=body.insertRow();r.forEach((x,i)=>{let td=tr.insertCell();td.dataset.label=heads[i];let el=i===5?td.appendChild(document.createElement('b')):td;el.textContent=x+(i===2?' / 50':i===4?'%':'');if(i===5)el.className='g'+x})}
+ const view=$('view'),summary=$('summary');summary.replaceChildren();view.replaceChildren();exportRows=[];$('excel').disabled=true;
+ Array.from($('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(tab===i)));
+ $('q').hidden=$('sort').hidden=tab===1||tab===2;
+ if(busy||failed){$('stats').textContent=busy?'Загружаю работы — '+rows.length:'Не удалось получить работы';return}
+ catalog=registry[work]?.topics||[];flat=catalog.flatMap(t=>t[2].map(x=>[t,x]));total=flat.length||50;
+ $('info').textContent=work?'Время по Москве / Процент с первой попытки':'Можно заполнить список класса — тренажёры пока не подключены';
+ const trash=new Set(meta.trash||[]),all=rows.filter(r=>kind(r)===work),active=all.filter(r=>!trash.has(r[4])),withTasks=active.filter(r=>r[5]?.length===total),names=meta.roster||[],done=new Set(active.map(r=>norm(r[0]))),pending=work?names.filter(n=>!done.has(norm(n))):[];
+ for(let [x,label] of [[active.length,'Попыток'],[active.length?pct(active.reduce((s,r)=>s+r[2],0)/(active.length*total)):'—','Средний результат'],[!work?names.length:names.length?(names.length-pending.length)+' из '+names.length:done.size,!work?'В классе':names.length?'Сдали по списку':'Разных имён'],[work&&names.length?pending.length:'—','Нет работы']]){
+ let m=el(summary,'div',null,'metric');el(m,'strong',x);el(m,'span',label)}
+ const stat=x=>$('stats').textContent=x;
+ if(!work&&tab!==2){stat('Для этого класса пока нет тренажёров');return}
+ if(tab===2){
+ stat(!work?'В списке — '+names.length:names.length?'Нет работы — '+pending.length:'Добавь список класса для проверки сдачи');
+ if(names.length&&work){
+ exportRows=[['Класс','Тренажёр','Ученик','Статус']];
+ for(let n of names){let ok=done.has(norm(n));exportRows.push([group,work,n,ok?'Сдано':'Нет работы']);if(!ok)el(view,'p',n,'bad')}
+ if(!pending.length)el(view,'p','Все ученики из списка сдали работу');
+ const unknown=[...new Set(active.map(r=>r[0]))].filter(n=>!names.some(k=>norm(k)===norm(n)));
+ if(unknown.length){el(view,'h2','Нет в списке класса');for(let n of unknown)el(view,'p',n)}
+ }
+ el(view,'h2',group+' / Состав класса');el(view,'p','Фамилия и имя каждого ученика с новой строки — точно как в тренажёре');
+ let input=el(view,'textarea');input.rows=7;input.setAttribute('aria-label','Состав класса');input.value=names.join('\n');input.placeholder='Иванов Иван\nПетрова Анна';
+ button(view,'Сохранить список',()=>{
+ let roster=input.value.split('\n').map(s=>s.trim().replace(/\s+/g,' ')).filter(Boolean);
+ if(new Set(roster.map(norm)).size!==roster.length)return alert('Одинаковые имена — добавь различающий инициал в списке и в тренажёре');
+ if(!roster.length&&names.length&&!confirm('Очистить список класса? Работы сохранятся'))return;
+ change({roster})
+ }).disabled=!modern;
+ }else if(tab===1){
+ stat('Подробных работ — '+withTasks.length+' из '+active.length);
+ if(!withTasks.length)el(view,'p','Статистика появится после сдачи работ с подробным отчётом');
+ else{
+ el(view,'small','Доля верных ответов с первой попытки по всем подробным работам');
+ exportRows=[['Класс','Тренажёр','Тема','С первой попытки, %','С ошибками, заданий','Подсказки','Среднее время темы, с']];
+ let pos=0;catalog.forEach(([no,title,items],i)=>{let from=pos;pos+=items.length;
+ let lists=withTasks.map(r=>r[5].slice(from,pos)),tasks=lists.flat(),wrong=tasks.filter(t=>t[0]).length,hints=tasks.filter(t=>t[1]).length,pc=Math.round(100*(tasks.length-wrong)/tasks.length),times=lists.filter(a=>a.every(t=>t[2]>=0)),avg=times.length?Math.round(times.flat().reduce((s,t)=>s+t[2],0)/times.length):null;
+ let box=el(view,'div',null,'topic');el(box,'strong','№'+no+'  '+title+' — '+pc+'%');el(el(box,'div',null,'strip'),'i').style.width=pc+'%';
+ el(box,'small','Заданий с ошибками — '+wrong+' из '+tasks.length+' / Подсказок — '+hints+' / Среднее время — '+duration(avg));
+ exportRows.push([group,work,title,pc,wrong,hints,avg??'—']);
+ })
+ }
+ }else{
+ let q=norm($('q').value),data=(tab===3?all.filter(r=>trash.has(r[4])):active).filter(r=>norm(r[0]).includes(q)).sort([(a,b)=>b[1].localeCompare(a[1]),(a,b)=>a[0].localeCompare(b[0],'ru'),(a,b)=>b[2]-a[2],(a,b)=>a[2]-b[2],(a,b)=>(seconds(b)??-1)-(seconds(a)??-1)][$('sort').selectedIndex]);
+ stat(data.length?'Показано работ — '+data.length:q?'Совпадений нет':tab===3?'Корзина пуста':'Завершённых работ пока нет');
+ if(tab===3)el(view,'p','Работы в корзине хранятся в облаке и исключены из статистики');
+ exportRows=[['Класс','Тренажёр','Ученик','Получено (МСК)','С первой попытки из '+total,'С подсказкой','Результат, %','Оценка','Время, с','Номера заданий с ошибками']];
+ for(let r of data){
+ let [name,date,a,h,key,log]=r,card=el(view,'details'),head=el(card,'summary');
+ el(head,'strong',name);el(head,'small',dateText(date));let sc=el(head,'div',null,'score');
+ for(let [label,val] of [['С первой попытки',a+' / '+total],['С подсказкой',h],['Результат',percent(a)+'%'],['Оценка',grade(a)],['Время',duration(seconds(r))]]){
+ let col=el(sc,'div');el(col,'span',label);el(col,'b',val,label==='Оценка'?'g'+val:'')}
+ el(head,'span','Открыть работу ↓','more');
+ exportRows.push([group,work,name,dateText(date),a,h,percent(a),grade(a),seconds(r)??'—',errorList(r)]);
+ card.ontoggle=()=>{
+ if(!card.open||card.childElementCount>1)return;
+ if(log){
+ el(card,'p','Задания с ошибками — '+errorList(r));el(card,'small','Время учитывается, пока задание открыто на экране');
+ let box=el(card,'div');
+ const show=only=>{box.replaceChildren();button(box,only?'Все задания':'Только ошибки',()=>show(!only),'alt');
+ log.forEach(([w,help,sec,miss],i)=>{
+ if(only&&!w)return;let line=el(box,'div',null,'task');
+ el(line,'strong',(i+1)+' / '+lesson(i)[1]+' — '+task(i)[0]);
+ el(line,'p',(w?'Ошибок — '+w:'С первой попытки')+(help?' / С подсказкой':'')+' / '+duration(sec),w?'bad':'');
+ if(w){el(line,'p','Первый ответ — '+(miss||'нет данных'));el(line,'p','Верный ответ — '+task(i)[1])}
+ })};show(log.some(t=>t[0]))
+ }else el(card,'p','В этой работе сохранены только итоги — время и ответы по заданиям недоступны');
+ if(modern&&key){const hide=tab!==3;button(card,hide?'Удалить в корзину':'Восстановить',()=>{
+ if(!hide||confirm('Убрать работу «'+name+'» за '+dateText(date)+' из результатов? Её можно восстановить'))change({item:key,hide})
+ },hide?'danger':'alt')}
+ }
+ }
+ }
+ $('excel').disabled=exportRows.length<2
 }
+resume();
 function zip(files){
  const u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)];
  let parts=[],central=[],offset=0,count=0;
@@ -88,15 +243,15 @@ function zip(files){
 $('excel').onclick=()=>{
  const ns='http://schemas.openxmlformats.org/',sheet=ns+'spreadsheetml/2006/main',rel=ns+'officeDocument/2006/relationships',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.';
  const relationship=(kind,target)=>`<Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${rel}/${kind}" Target="${target}"/></Relationships>`;
- let list=[['Класс','Тренажёр',...heads.slice(0,2),'С первой попытки из 50','С подсказкой из 50','Результат, %','Оценка'],...shown.map(r=>[group,'ВПР №1',...r])];
+ let list=exportRows;
  let xml=list.map((row,i)=>'<row r="'+(i+1)+'">'+row.map(x=>typeof x==='number'?'<c><v>'+x+'</v></c>':'<c t="inlineStr"><is><t>'+x.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</t></is></c>').join('')+'</row>').join('');
  const file=zip({
  '[Content_Types].xml':`<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${mime}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${mime}worksheet+xml"/></Types>`,
  '_rels/.rels':relationship('officeDocument','xl/workbook.xml'),
  'xl/workbook.xml':`<workbook xmlns="${sheet}" xmlns:r="${rel}"><sheets><sheet name="Результаты" sheetId="1" r:id="rId1"/></sheets></workbook>`,
  'xl/_rels/workbook.xml.rels':relationship('worksheet','worksheets/sheet1.xml'),
- 'xl/worksheets/sheet1.xml':`<worksheet xmlns="${sheet}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><cols>${[11,15,34,25,29,25,20,13].map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')}</cols><sheetData>${xml}</sheetData><autoFilter ref="A1:H${list.length}"/></worksheet>`
+ 'xl/worksheets/sheet1.xml':`<worksheet xmlns="${sheet}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><cols>${[11,15,36,32,29,25,20,24,16,45].map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')}</cols><sheetData>${xml}</sheetData><autoFilter ref="A1:${String.fromCharCode(64+list[0].length)}${list.length}"/></worksheet>`
  });
- const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='OpenMath-'+group+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='OpenMath-'+group+'-'+work+'-'+tabs[tab]+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 };
 </script></html>
