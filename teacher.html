@@ -7,16 +7,8 @@ header{background:#1e302d;color:white}nav,main{width:min(1120px,93%);margin:auto
 </style>
 <header><nav><a href="./">Open<span>Math</span></a><button hidden id="exit">Выйти</button></nav></header>
 <main><article id="gate"><small>OPENMATH &nbsp; / &nbsp; РЕЗУЛЬТАТЫ</small><h1>Кабинет учителя</h1>
-<form id="login"><label>Пароль<input required type="password" id="pwd" autocomplete="current-password"></label><button>Войти</button></form><output id="error"></output>
-<details id="setup"><summary>Первоначальная настройка</summary><p>Придумай отдельный пароль для OpenMath любой длины. Можно использовать фразу с пробелами. Сохрани пароль в менеджере паролей.</p>
-<form id="choose"><label>Свой пароль<input type="password" id="custom" required autocomplete="new-password"></label>
-<label>Повтори пароль<input type="password" id="confirmPwd" required autocomplete="new-password"></label>
-<button id="derive">Получить TEACHER_HASH</button><output id="problem"></output></form>
-<button id="gen" class="alt">Сгенерировать случайный пароль</button>
-<div hidden id="pair"><div hidden id="random"><label>Пароль для входа<input readonly type="password" id="pass"></label><button class="alt" data-copy="pass">Скопировать пароль</button></div>
-<label>Значение для TEACHER_HASH<input readonly id="hash"></label><button class="alt" id="copyHash" data-copy="hash">Скопировать значение</button>
-<small>Скопируй значение в переменную TEACHER_HASH функции openmath-results и сохрани изменения в Яндекс Облаке. До этого пароль не изменится. Для входа используй сам пароль.</small>
-<button class="alt" id="resetPair">Выбрать другой пароль</button></div></details></article>
+<form id="login" autocomplete="on"><input type="text" name="username" autocomplete="username" value="teacher" hidden><label>Пароль<input required type="password" id="pwd" name="password" autocomplete="current-password"></label><button>Войти</button></form><output id="error"></output>
+</article>
 <section hidden id="desk"><small>КАБИНЕТ УЧИТЕЛЯ</small><h1>Результаты тренировок</h1><div id="groups" class="line"></div>
 <div class="box"><strong id="title"></strong><p id="info"></p>
 <div class="line"><input id="q" type="search" aria-label="Поиск ученика" placeholder="Поиск по имени"><select id="sort" aria-label="Сортировка"><option>Сначала новые</option><option>По фамилии</option><option>Сначала высокие баллы</option><option>Сначала низкие баллы</option></select><button class="alt" id="refresh">Обновить</button><button id="excel" disabled>Скачать Excel</button></div>
@@ -27,40 +19,12 @@ header{background:#1e302d;color:white}nav,main{width:min(1120px,93%);margin:auto
 <script>
 'use strict';
 const $=id=>document.getElementById(id),hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join(''),enc=new TextEncoder();
-$('setup').open=location.hash==='#setup';
 // Keep this public deployment salt stable across releases. The server verifies 24-byte credentials.
 async function credential(p){
  if(/^[a-f0-9]{48}$/.test(p))return p;
  const k=await crypto.subtle.importKey('raw',enc.encode(p.normalize('NFC')),'PBKDF2',false,['deriveBits']);
  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('openmath5:a97065d639b6104de7297674a2623bc2'),iterations:600000},k,192))
 }
-function resetPair(){
- $('pair').hidden=true;$('choose').reset();$('choose').hidden=$('gen').hidden=false;
- $('pass').value=$('hash').value=$('problem').textContent='';
- $('copyHash').textContent='Скопировать значение';
- document.querySelector('[data-copy=pass]').textContent='Скопировать пароль';$('pass').type='password'
-}
-$('resetPair').onclick=resetPair;
-async function setupPass(p,random){
- const v=ver;
- $('derive').disabled=$('gen').disabled=true;
- try{
- const key=await credential(p);
- const digest=hex(await crypto.subtle.digest('SHA-256',enc.encode(key)));
- if(v!==ver)return;
- $('random').hidden=!random;$('pass').value=random?p:'';$('hash').value=digest;
- $('choose').reset();$('pair').hidden=false;$('gen').hidden=$('choose').hidden=true;
- }catch{$('problem').textContent='Не удалось создать значение. Открой страницу в Safari по HTTPS.'}
- finally{$('derive').disabled=$('gen').disabled=false}
-}
-$('choose').onsubmit=e=>{
- e.preventDefault();const p=$('custom').value,err=$('problem');
- if(!p)return err.textContent='Введи пароль.';
- if(p!==$('confirmPwd').value)return err.textContent='Пароли не совпадают.';
- err.textContent='';setupPass(p,false)
-};
-$('gen').onclick=()=>setupPass(hex(crypto.getRandomValues(new Uint8Array(24))),true);
-document.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=async()=>{const f=$(btn.dataset.copy);try{await navigator.clipboard.writeText(f.value);btn.textContent='Скопировано'}catch{f.type='text';f.select();btn.textContent='Выбери «Скопировать»'}});
 let secret='',group='5А',rows=[],shown=[],ver=0,timer,busy=false,limits=[90,70,50],control;
 const valid=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isInteger)&&a[0]<=100&&a[0]>a[1]&&a[1]>a[2]&&a[2]>0;
 try{let l=JSON.parse(localStorage.getItem('om.limits'));if(valid(l))limits=l}catch{}
@@ -69,7 +33,7 @@ $('limits').onsubmit=e=>{e.preventDefault();const a=inputs.map(i=>+i.value);if(!
 const heads=['Ученик','Получено (МСК)','С первой попытки','С подсказкой','Процент','Оценка'];
 for(let h of heads){let t=document.createElement('th');t.textContent=h;document.querySelector('thead tr').append(t)}
 function logout(){
- resetPair();clearTimeout(timer);ver++;control?.abort();secret='';rows=[];shown=[];$('q').value=$('pwd').value=$('pass').value=$('hash').value='';$('pair').hidden=true;$('gen').hidden=false;$('desk').hidden=$('exit').hidden=true;$('gate').hidden=false;$('setup').open=false;$('error').textContent='';$('stats').textContent='';document.querySelector('tbody').replaceChildren();$('login').querySelector('button').disabled=false
+ clearTimeout(timer);ver++;control?.abort();secret='';rows=[];shown=[];$('q').value=$('pwd').value='';$('desk').hidden=$('exit').hidden=true;$('gate').hidden=false;$('error').textContent='';$('stats').textContent='';document.querySelector('tbody').replaceChildren();$('login').querySelector('button').disabled=false
 }
 $('exit').onclick=logout;window.addEventListener('pagehide',logout);
 async function api(data){
