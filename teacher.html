@@ -157,7 +157,13 @@ function render(){
  Array.from($('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(tab===i)));
  $('q').hidden=$('sort').hidden=tab===1||tab===2;
  if(busy||failed){$('stats').textContent=busy?'Загружаю работы — '+rows.length:'Не удалось получить работы';return}
- catalog=registry[work]?.topics||[];flat=catalog.flatMap(t=>t[2].map(x=>[t,x]));total=flat.length||50;
+ catalog=registry[work]?.topics||[];
+ if(work==='ОГЭ-1'){
+ for(const [num,index,oldKey,newKey] of [[11,1,'231','312'],[22,2,'А; -2,25; 2,25','А; -2,25; 0,25']]){
+ const item=catalog.find(t=>Number(t[0])===num)?.[2]?.[index];
+ if(item?.[1]===oldKey)item[1]=newKey
+ }}
+ flat=catalog.flatMap(t=>t[2].map(x=>[t,x]));total=flat.length||50;
  $('info').textContent=work?'Время по Москве / Процент с первой попытки':'Можно заполнить список класса — тренажёры пока не подключены';
  const trash=new Set(meta.trash||[]),all=rows.filter(r=>kind(r)===work),active=all.filter(r=>!trash.has(r[4])),withTasks=active.filter(r=>r[5]?.length===total),names=meta.roster||[],done=new Set(active.map(r=>norm(r[0]))),pending=work?names.filter(n=>!done.has(norm(n))):[];
  for(let [x,label] of [[active.length,'Попыток'],[active.length?pct(active.reduce((s,r)=>s+r[2],0)/(active.length*total)):'—','Средний результат'],[!work?names.length:names.length?(names.length-pending.length)+' из '+names.length:done.size,!work?'В классе':names.length?'Сдали по списку':'Разных имён'],[work&&names.length?pending.length:'—','Нет работы']]){
@@ -216,6 +222,7 @@ function render(){
  if(only&&!w)return;let line=el(box,'div',null,'task');
  el(line,'strong',(i+1)+' / '+lesson(i)[1]+' — '+task(i)[0]);
  el(line,'p',(w?'Ошибок — '+w:'С первой попытки')+(help?' / С подсказкой':'')+' / '+duration(sec),w?'bad':'');
+ if(w&&work==='ОГЭ-1'&&[16,47].includes(i)&&miss===task(i)[1])el(line,'p','Первый ответ верный. В прежней версии был ошибочный ключ. Учти это при проверке.');
  if(w){el(line,'p','Первый ответ — '+(miss||'нет данных'));el(line,'p','Верный ответ — '+task(i)[1])}
  })};show(log.some(t=>t[0]))
  }else el(card,'p','В этой работе сохранены только итоги — время и ответы по заданиям недоступны');
